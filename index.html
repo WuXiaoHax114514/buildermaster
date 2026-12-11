@@ -6,9 +6,8 @@
 <title>BuilderMaster · 我的世界建筑工具</title>
 <style>
   :root{
-    --bg:#08080a;--bg2:#101014;--line:rgba(255,255,255,.10);
+    --bg:#08080a;--line:rgba(255,255,255,.10);
     --fg:#f2f2f4;--sub:#9a9aa4;--dim:#6b6b76;
-    --acc:#ffffff;--ok:#7cffb2;--warn:#ffd479;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -25,57 +24,46 @@
   }
   .wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 20px}
 
-  /* 导航 */
-  nav{
-    position:sticky;top:0;z-index:20;
-    backdrop-filter:blur(14px);background:rgba(8,8,10,.72);
-    border-bottom:1px solid var(--line);
-  }
-  nav .wrap{display:flex;align-items:center;gap:18px;height:58px}
+  nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(8,8,10,.72);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;gap:16px;height:58px}
   nav .brand{
-    font-weight:800;letter-spacing:.5px;font-size:16px;
+    font-weight:800;letter-spacing:.5px;font-size:16px;white-space:nowrap;
     background:linear-gradient(90deg,#fff,#8e8e96 55%,#fff);
     -webkit-background-clip:text;background-clip:text;color:transparent;
-    white-space:nowrap;
   }
   nav .links{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none}
   nav .links::-webkit-scrollbar{display:none}
-  nav .links a{
-    color:var(--sub);text-decoration:none;font-size:13.5px;white-space:nowrap;
-    transition:color .18s;
-  }
+  nav .links a{color:var(--sub);text-decoration:none;font-size:13.5px;white-space:nowrap;transition:color .18s}
   nav .links a:hover{color:#fff}
-  nav .ver{
-    margin-left:auto;font-size:12px;color:var(--dim);white-space:nowrap;
-    border:1px solid var(--line);border-radius:999px;padding:3px 10px;
+  nav .right{margin-left:auto;display:flex;align-items:center;gap:10px}
+  nav .ver{font-size:12px;color:var(--dim);white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+  .lang{
+    border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--fg);
+    border-radius:999px;padding:4px 12px;font-size:12.5px;cursor:pointer;font-family:inherit;white-space:nowrap;
   }
+  .lang:hover{background:rgba(255,255,255,.14)}
 
-  /* 首屏 */
   header.hero{padding:72px 0 56px;text-align:center}
-  .tag{
-    display:inline-block;font-size:12px;letter-spacing:2px;color:var(--dim);
-    border:1px solid var(--line);border-radius:999px;padding:5px 14px;margin-bottom:22px;
-  }
+  .tag{display:inline-block;font-size:12px;letter-spacing:2px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:5px 14px;margin-bottom:22px}
   h1{
-    margin:0 0 18px;font-size:clamp(38px,8vw,72px);line-height:1.05;letter-spacing:-1px;
-    font-weight:900;
-    background:linear-gradient(100deg,#ffffff 0%,#ffffff 26%,#8a8a94 48%,#ffffff 62%,#6f6f79 78%,#ffffff 100%);
-    background-size:220% 100%;
-    -webkit-background-clip:text;background-clip:text;color:transparent;
+    margin:0 0 18px;font-size:clamp(38px,8vw,72px);line-height:1.05;letter-spacing:-1px;font-weight:900;
+    background:linear-gradient(100deg,#fff 0%,#fff 26%,#8a8a94 48%,#fff 62%,#6f6f79 78%,#fff 100%);
+    background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
     animation:flow 9s linear infinite;
   }
   @keyframes flow{from{background-position:0% 50%}to{background-position:220% 50%}}
   .lead{color:var(--sub);font-size:clamp(14px,2.4vw,17px);max-width:640px;margin:0 auto 30px}
   .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
   .btn{
-    display:inline-flex;align-items:center;gap:8px;
-    padding:12px 24px;border-radius:12px;text-decoration:none;font-size:14.5px;font-weight:600;
+    display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:12px;
+    text-decoration:none;font-size:14.5px;font-weight:600;cursor:pointer;
     border:1px solid var(--line);color:var(--fg);background:rgba(255,255,255,.04);
-    transition:transform .16s,background .16s,border-color .16s;
+    transition:transform .16s,background .16s,border-color .16s;font-family:inherit;
   }
   .btn:hover{transform:translateY(-1px);background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.22)}
   .btn.primary{background:#fff;color:#08080a;border-color:#fff}
   .btn.primary:hover{background:#e9e9ec}
+  .btn[disabled]{opacity:.6;cursor:default;transform:none}
 
   section{padding:56px 0;border-top:1px solid var(--line)}
   h2{margin:0 0 8px;font-size:clamp(20px,3.4vw,26px);letter-spacing:-.3px;font-weight:800}
@@ -96,61 +84,55 @@
   .card .ico{font-size:20px;margin-bottom:10px;filter:grayscale(1) brightness(2)}
   .card h3{margin:0 0 6px;font-size:15.5px;font-weight:700}
   .card p{margin:0;color:var(--sub);font-size:13.5px;line-height:1.65}
-  .card span{display:block}
 
-  /* 下载区 */
-  .dlbox{
-    border:1px solid var(--line);border-radius:18px;padding:24px;
-    background:linear-gradient(140deg,rgba(255,255,255,.07),rgba(255,255,255,.015));
+  /* 教程 */
+  .tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:22px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--sub);
+    border-radius:999px;padding:8px 16px;font-size:13.5px;cursor:pointer;white-space:nowrap;font-family:inherit;
   }
-  .dlrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
-  .dlrow strong{font-size:15px}
-  .pill{font-size:12px;color:#08080a;background:#fff;border-radius:999px;padding:2px 10px;font-weight:700}
-  .linkbox{
-    display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.45);
-    border:1px solid var(--line);border-radius:10px;padding:10px 12px;
-    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;color:#cfcfd6;
-    overflow:hidden;
-  }
-  .linkbox code{overflow-x:auto;white-space:nowrap;flex:1;scrollbar-width:none}
-  .linkbox code::-webkit-scrollbar{display:none}
-  .copy{
-    border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--fg);
-    border-radius:8px;padding:5px 11px;font-size:12px;cursor:pointer;white-space:nowrap;
-    font-family:inherit;
-  }
-  .copy:hover{background:rgba(255,255,255,.14)}
-  .hint{color:var(--dim);font-size:12.5px;margin:10px 0 0}
-
-  /* 步骤 */
+  .tab.on{background:#fff;color:#08080a;border-color:#fff;font-weight:600}
+  .panel{display:none;border:1px solid var(--line);border-radius:18px;padding:24px;background:rgba(255,255,255,.025)}
+  .panel.on{display:block}
+  .panel h3{margin:0 0 12px;font-size:17px}
   ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
-  ol.steps li{
-    counter-increment:s;position:relative;padding:0 0 20px 44px;color:var(--sub);font-size:14px;
-  }
+  ol.steps li{counter-increment:s;position:relative;padding:0 0 16px 44px;color:var(--sub);font-size:14px}
   ol.steps li::before{
     content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:8px;
     display:grid;place-items:center;font-size:12.5px;font-weight:700;color:#08080a;background:#fff;
   }
+  ol.steps li:last-child{padding-bottom:0}
   ol.steps li strong{color:var(--fg);font-weight:600}
-
-  /* 表格 */
-  .tbl{width:100%;border-collapse:collapse;font-size:13.5px}
-  .tbl th,.tbl td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line)}
-  .tbl th{color:var(--dim);font-weight:600;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
-  .tbl td span{display:inline}
-  .tbl code{
+  .note{margin:16px 0 0;padding:12px 14px;border-left:2px solid rgba(255,255,255,.3);color:var(--dim);font-size:13px;background:rgba(255,255,255,.03);border-radius:0 10px 10px 0}
+  code{
     font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;
     background:rgba(255,255,255,.08);padding:2px 7px;border-radius:6px;color:#eaeaf0;
   }
+
+  .dlbox{border:1px solid var(--line);border-radius:18px;padding:24px;background:linear-gradient(140deg,rgba(255,255,255,.07),rgba(255,255,255,.015))}
+  .dlrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+  .dlrow strong{font-size:15px}
+  .pill{font-size:12px;color:#08080a;background:#fff;border-radius:999px;padding:2px 10px;font-weight:700}
+  .linkbox{
+    display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.45);border:1px solid var(--line);
+    border-radius:10px;padding:10px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:12.5px;color:#cfcfd6;overflow:hidden;
+  }
+  .linkbox code{background:none;padding:0;overflow-x:auto;white-space:nowrap;flex:1;scrollbar-width:none}
+  .linkbox code::-webkit-scrollbar{display:none}
+  .copy{border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--fg);border-radius:8px;padding:5px 11px;font-size:12px;cursor:pointer;white-space:nowrap;font-family:inherit}
+  .copy:hover{background:rgba(255,255,255,.14)}
+  .hint{color:var(--dim);font-size:12.5px;margin:10px 0 0}
+
+  .tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+  .tbl th,.tbl td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line)}
+  .tbl th{color:var(--dim);font-weight:600;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
   .tbl tr:hover td{background:rgba(255,255,255,.025)}
 
-  /* 更新日志 */
   .log{border-left:2px solid rgba(255,255,255,.14);margin-left:6px;padding-left:22px}
   .log .item{position:relative;padding-bottom:24px}
-  .log .item::before{
-    content:"";position:absolute;left:-28px;top:8px;width:9px;height:9px;border-radius:50%;
-    background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.10);
-  }
+  .log .item::before{content:"";position:absolute;left:-28px;top:8px;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.10)}
   .log h4{margin:0 0 4px;font-size:14.5px}
   .log h4 em{font-style:normal;color:var(--dim);font-size:12px;margin-left:8px;font-weight:400}
   .log ul{margin:6px 0 0;padding-left:18px;color:var(--sub);font-size:13.5px}
@@ -165,6 +147,12 @@
 
   footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--dim);font-size:12.5px;text-align:center}
   footer span{display:block;margin-bottom:6px}
+  .toast{
+    position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);z-index:50;
+    background:#fff;color:#08080a;border-radius:10px;padding:9px 18px;font-size:13px;font-weight:600;
+    opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
@@ -173,252 +161,455 @@
   <div class="wrap">
     <span class="brand">BuilderMaster</span>
     <div class="links">
-      <a href="#features">功能</a>
-      <a href="#download">下载</a>
-      <a href="#start">上手</a>
-      <a href="#cmd">指令</a>
-      <a href="#log">更新日志</a>
-      <a href="#faq">常见问题</a>
+      <a href="#features" data-i18n="nav_features">功能</a>
+      <a href="#tutorial" data-i18n="nav_tutorial">教程</a>
+      <a href="#download" data-i18n="nav_download">下载</a>
+      <a href="#cmd" data-i18n="nav_cmd">指令</a>
+      <a href="#log" data-i18n="nav_log">更新日志</a>
+      <a href="#faq" data-i18n="nav_faq">常见问题</a>
     </div>
-    <span class="ver">v7.3</span>
+    <div class="right">
+      <span class="ver">v7.3</span>
+      <button class="lang" id="langBtn">EN</button>
+    </div>
   </div>
 </nav>
 
 <header class="hero">
   <div class="wrap">
-    <span class="tag">网易我的世界 · 跑路科技 JS 建筑工具</span>
+    <span class="tag" data-i18n="tag">网易我的世界 · 跑路科技 JS 建筑工具</span>
     <h1>BuilderMaster</h1>
-    <p class="lead">导入、导出、选区、生成器、水印，全套面板操作，不用记指令。免费发布，永久免费。</p>
+    <p class="lead" data-i18n="lead">导入、导出、选区、生成器、水印，全套面板操作，不用记指令。免费发布，永久免费。</p>
     <div class="cta">
-      <a class="btn primary" href="#download">下载最新版</a>
-      <a class="btn" href="#start">看怎么装</a>
+      <button class="btn primary" id="downloadBtn" data-i18n="btn_download">直接下载 JS</button>
+      <a class="btn" href="#tutorial" data-i18n="btn_tutorial">看教程</a>
     </div>
   </div>
 </header>
 
-<!-- ===== 功能 ===== -->
 <section id="features">
   <div class="wrap">
-    <h2>能干什么</h2>
-    <p class="sub">全部功能都在游戏内的黑色面板里，点就行，不用敲命令。</p>
-    <div class="grid g3">
-      <div class="card"><div class="ico">◇</div><h3>建筑导入</h3><span><p>支持 .mcstructure、.schem、.json、.db。分批加载，导大建筑也不卡界面。</p></span></div>
-      <div class="card"><div class="ico">◆</div><h3>建筑导出</h3><span><p>框好选区一键导出，自动跳过空气，格式按文件名后缀自动切换。</p></span></div>
-      <div class="card"><div class="ico">▣</div><h3>玩家放置</h3><span><p>调 player.buildBlock 一块块放下去，朝向、连接、重力都交给游戏处理。</p></span></div>
-      <div class="card"><div class="ico">⬚</div><h3>选区工具</h3><span><p>设 A / 设 B，或者直接选 16 / 32 / 64 立方，脚下为中心生成。</p></span></div>
-      <div class="card"><div class="ico">▲</div><h3>基础生成器</h3><span><p>填充、空心、围墙、地板、平台、圆柱、球体、金字塔，一键成型。</p></span></div>
-      <div class="card"><div class="ico">↺</div><h3>撤销备份</h3><span><p>导入前自动备份原方块，放错了点撤销就恢复，备份分批写入不卡顿。</p></span></div>
-      <div class="card"><div class="ico">✎</div><h3>水印</h3><span><p>右下角浮动文字，内容自己改，蓝色静态或真正流动的彩色。</p></span></div>
-      <div class="card"><div class="ico">⌘</div><h3>执行 JS</h3><span><p>把 js 丢进脚本目录，面板里选中直接跑，做实验很方便。</p></span></div>
-      <div class="card"><div class="ico">⇄</div><h3>中英双语</h3><span><p>整个面板可以切英文，协议页也能切，界面文字全部跟着变。</p></span></div>
-      <div class="card"><div class="ico">⟳</div><h3>自动更新</h3><span><p>启动检查新版本，自动下载替换并重启，不用再手动换文件。</p></span></div>
-      <div class="card"><div class="ico">▤</div><h3>运行信息</h3><span><p>右上角显示坐标、TPS、速度，文字不变不重绘，不吃帧数。</p></span></div>
-      <div class="card"><div class="ico">✓</div><h3>免费无授权</h3><span><p>没有登录、没有注册码、没有到期，装上就能用到底。</p></span></div>
-    </div>
+    <h2 data-i18n="feat_h">能干什么</h2>
+    <p class="sub" data-i18n="feat_s">全部功能都在游戏内的黑色面板里，点就行，不用敲命令。</p>
+    <div class="grid g3" id="featGrid"></div>
   </div>
 </section>
 
-<!-- ===== 下载 ===== -->
+<section id="tutorial">
+  <div class="wrap">
+    <h2 data-i18n="tut_h">教程</h2>
+    <p class="sub" data-i18n="tut_s">六节，从装脚本到导出成品。</p>
+    <div class="tabs" id="tutTabs"></div>
+    <div id="tutPanels"></div>
+  </div>
+</section>
+
 <section id="download">
   <div class="wrap">
-    <h2>下载与更新</h2>
-    <p class="sub">脚本放 resources/script/ 目录，进游戏输入 !b 打开面板。</p>
-
+    <h2 data-i18n="dl_h">下载与更新</h2>
+    <p class="sub" data-i18n="dl_s">脚本放 resources/script/ 目录，进游戏输入 !b 打开面板。</p>
     <div class="dlbox">
       <div class="dlrow">
         <strong>BuilderMaster.js</strong>
         <span class="pill">v7.3</span>
-        <span style="color:var(--dim);font-size:12.5px">加密发布 · 约 600 KB</span>
+        <span style="color:var(--dim);font-size:12.5px" data-i18n="dl_meta">加密发布 · 约 600 KB</span>
       </div>
-      <div class="linkbox">
-        <code id="dl-url">https://wuxiaohax114514.github.io/buildermaster/BuilderMaster.js</code>
-        <button class="copy" data-copy="https://wuxiaohax114514.github.io/buildermaster/BuilderMaster.js">复制</button>
+      <button class="btn primary" id="downloadBtn2" data-i18n="btn_download2">下载 BuilderMaster.js</button>
+      <p class="hint" data-i18n="dl_hint">点上面按钮直接存成文件；手机端如果没反应，长按下面地址另存为。</p>
+      <div class="linkbox" style="margin-top:14px">
+        <code>https://wuxiaohax114514.github.io/buildermaster/BuilderMaster.js</code>
+        <button class="copy" data-copy="https://wuxiaohax114514.github.io/buildermaster/BuilderMaster.js" data-i18n="copy">复制</button>
       </div>
-      <p class="hint">直接把这个文件下载下来，改名成 BuilderMaster.js 放进 resources/script/ 就行。</p>
 
-      <div class="dlrow" style="margin-top:22px;margin-bottom:8px">
-        <strong>更新源</strong>
-        <span style="color:var(--dim);font-size:12.5px">填一次，以后永久有效</span>
+      <div class="dlrow" style="margin-top:24px;margin-bottom:8px">
+        <strong data-i18n="dl_src">更新源</strong>
+        <span style="color:var(--dim);font-size:12.5px" data-i18n="dl_src_note">填一次，以后永久有效</span>
       </div>
       <div class="linkbox">
         <code>https://wuxiaohax114514.github.io/buildermaster/version.json</code>
-        <button class="copy" data-copy="https://wuxiaohax114514.github.io/buildermaster/version.json">复制</button>
+        <button class="copy" data-copy="https://wuxiaohax114514.github.io/buildermaster/version.json" data-i18n="copy">复制</button>
       </div>
-      <p class="hint">设置 · 语言与更新 → ▸ 输入更新源网址 → 粘贴。默认已经内置，不填也能自动更新。</p>
+      <p class="hint" data-i18n="dl_src_hint">设置 · 语言与更新 → ▸ 输入更新源网址 → 粘贴。默认已内置，不填也能自动更新。</p>
 
-      <div class="linkbox" style="margin-top:16px">
+      <div class="linkbox" style="margin-top:14px">
         <code>https://rentry.org/buildermaster</code>
-        <button class="copy" data-copy="https://rentry.org/buildermaster">复制</button>
+        <button class="copy" data-copy="https://rentry.org/buildermaster" data-i18n="copy">复制</button>
       </div>
-      <p class="hint">备用更新源。GitHub 打不开时脚本会自己换到这条。</p>
+      <p class="hint" data-i18n="dl_backup">备用更新源。GitHub 打不开时脚本会自己换到这条。</p>
     </div>
   </div>
 </section>
 
-<!-- ===== 上手 ===== -->
-<section id="start">
-  <div class="wrap">
-    <h2>三分钟上手</h2>
-    <p class="sub">从零到导出一个建筑。</p>
-    <div class="grid g2">
-      <div>
-        <ol class="steps">
-          <li><strong>放脚本</strong><br>把 BuilderMaster.js 放进存档的 resources/script/ 目录，重进世界。</li>
-          <li><strong>看公告</strong><br>启动会弹公告，看完点「同意并进入」，之后进入面板。</li>
-          <li><strong>开面板</strong><br>聊天栏输入 <code>!b</code>，或者游戏内点脚本菜单里的建筑入口。</li>
-        </ol>
-      </div>
-      <div>
-        <ol class="steps" style="counter-reset:s 3">
-          <li><strong>框选区</strong><br>站好点「设 A 点」「设 B 点」，或者直接点 16 / 32 / 64 快速选区。</li>
-          <li><strong>导入建筑</strong><br>把建筑文件放进 BuilderMaster/build，点「导入」选文件，看着进度走完。</li>
-          <li><strong>导出成果</strong><br>框好区域点「导出」，文件名带 .schem 或 .mcstructure 自动切格式。</li>
-        </ol>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 指令 ===== -->
 <section id="cmd">
   <div class="wrap">
-    <h2>指令速查</h2>
-    <p class="sub">面板能做全部事，指令只是图快。</p>
+    <h2 data-i18n="cmd_h">指令速查</h2>
+    <p class="sub" data-i18n="cmd_s">面板能做全部事，指令只是图快。</p>
     <table class="tbl">
-      <thead><tr><th>指令</th><th>作用</th></tr></thead>
-      <tbody>
-        <tr><td><code>!b</code></td><td><span>打开建筑面板</span></td></tr>
-        <tr><td><code>!bhelp</code></td><td><span>列出全部指令</span></td></tr>
-        <tr><td><code>!bc 16</code></td><td><span>以脚下为中心框 16 格立方选区</span></td></tr>
-        <tr><td><code>!bimport</code></td><td><span>直接进导入文件列表</span></td></tr>
-        <tr><td><code>!bexport</code></td><td><span>导出当前选区</span></td></tr>
-        <tr><td><code>!bplace player</code></td><td><span>切成玩家放置（buildBlock），<code>api</code> 切回直接改方块</span></td></tr>
-        <tr><td><code>!bupdate</code></td><td><span>手动检查更新</span></td></tr>
-        <tr><td><code>!bver</code></td><td><span>看当前版本号</span></td></tr>
-        <tr><td><code>!blang</code></td><td><span>中英文界面切换</span></td></tr>
-        <tr><td><code>!buidebug</code></td><td><span>面板点不动时用来排查</span></td></tr>
-      </tbody>
+      <thead><tr><th data-i18n="cmd_th1">指令</th><th data-i18n="cmd_th2">作用</th></tr></thead>
+      <tbody id="cmdBody"></tbody>
     </table>
   </div>
 </section>
 
-<!-- ===== 更新日志 ===== -->
 <section id="log">
   <div class="wrap">
-    <h2>更新日志</h2>
-    <p class="sub">只列大改动。</p>
-    <div class="log">
-      <div class="item">
-        <h4>v7.3<em>当前版本</em></h4>
-        <ul>
-          <li>固定更新地址，以后不用再换链接</li>
-          <li>更新源支持 GitHub Pages / 网页形式的版本清单</li>
-        </ul>
-      </div>
-      <div class="item">
-        <h4>v7.0 – 7.2</h4>
-        <ul>
-          <li>更新改镜像链：多个地址轮流查，取版本号最高的</li>
-          <li>版本面板没检查过时显示「未检查」，不再把当前版本当最新</li>
-        </ul>
-      </div>
-      <div class="item">
-        <h4>v6.9</h4>
-        <ul>
-          <li>加密包也能正确识别版本号，不再误判「不是版本信息」</li>
-        </ul>
-      </div>
-      <div class="item">
-        <h4>v6.8</h4>
-        <ul>
-          <li>新增玩家放置：换手持物品后调 player.buildBlock 一块块放</li>
-          <li>选区填充也拆成逐块，全程零命令</li>
-        </ul>
-      </div>
-      <div class="item">
-        <h4>v6.7</h4>
-        <ul>
-          <li>导入与填充期间关闭命令回显，聊天栏不再刷「N 个方块已填充」</li>
-        </ul>
-      </div>
-      <div class="item">
-        <h4>v6.6</h4>
-        <ul>
-          <li>中英双语，公告页同步翻译</li>
-          <li>版本检测与自动更新</li>
-        </ul>
-      </div>
-      <div class="item">
-        <h4>v6.4 – 6.5</h4>
-        <ul>
-          <li>导入改后台分批准备，不再卡死界面</li>
-          <li>卡顿自动降速，撤销备份分批写入</li>
-          <li>修公告按钮点不动</li>
-        </ul>
-      </div>
-    </div>
+    <h2 data-i18n="log_h">更新日志</h2>
+    <p class="sub" data-i18n="log_s">只列大改动。</p>
+    <div class="log" id="logBox"></div>
   </div>
 </section>
 
-<!-- ===== FAQ ===== -->
 <section id="faq">
   <div class="wrap">
-    <h2>常见问题</h2>
-    <p class="sub">踩过的坑都在这儿。</p>
-    <details open>
-      <summary>聊天栏一直刷「3 个方块已填充」</summary>
-      <p>那是 fill 命令的回执，v6.7 之后导入和填充期间会自动关掉命令回显。如果还在刷，说明 script 目录里还留着旧版脚本，删掉旧的只留一份就行。</p>
-    </details>
-    <details>
-      <summary>面板点不动、界面卡住</summary>
-      <p>先确认只装了一份 BuilderMaster。还是不行就输入 <code>!buidebug</code> 看界面状态，把输出发出来。</p>
-    </details>
-    <details>
-      <summary>导入的方块朝向不对、栅栏不连</summary>
-      <p>用「玩家放置」模式（默认就是），别用 <code>!bplace api</code>。玩家放置走的是游戏自己的放置逻辑，朝向和连接由游戏算。</p>
-    </details>
-    <details>
-      <summary>检查更新一直失败</summary>
-      <p>GitHub 在某些网络下打不开，脚本会自动换到备用更新源。两条都不通时手动下载新版覆盖，存档数据不受影响。</p>
-    </details>
-    <details>
-      <summary>能拿去卖吗</summary>
-      <p>不能。水印默认写着「BuilderMaster公益 · 仅供演示，不售卖」，工具本身免费，别拿去收费。</p>
-    </details>
+    <h2 data-i18n="faq_h">常见问题</h2>
+    <p class="sub" data-i18n="faq_s">踩过的坑都在这儿。</p>
+    <div id="faqBox"></div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <span>BuilderMaster · 免费发布 · 请勿售卖</span>
-    <span>本页面仅提供下载与说明，不含任何账号或授权系统</span>
+    <span data-i18n="foot1">BuilderMaster · 免费发布 · 请勿售卖</span>
+    <span data-i18n="foot2">本页面仅提供下载与说明，不含任何账号或授权系统</span>
   </div>
 </footer>
 
+<div class="toast" id="toast"></div>
+
 <script>
-  document.querySelectorAll('.copy').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var text = btn.getAttribute('data-copy') || '';
-      var done = function () {
-        var old = btn.textContent;
-        btn.textContent = '已复制';
-        setTimeout(function () { btn.textContent = old; }, 1400);
-      };
+/* ============ 文案 ============ */
+var I18N = {
+  zh: {
+    nav_features:"功能", nav_tutorial:"教程", nav_download:"下载", nav_cmd:"指令", nav_log:"更新日志", nav_faq:"常见问题",
+    tag:"网易我的世界 · 跑路科技 JS 建筑工具",
+    lead:"导入、导出、选区、生成器、水印，全套面板操作，不用记指令。免费发布，永久免费。",
+    btn_download:"直接下载 JS", btn_download2:"下载 BuilderMaster.js", btn_tutorial:"看教程",
+    copy:"复制", copied:"已复制", downloading:"正在下载…", dl_fail:"下载失败，请长按地址另存为",
+    feat_h:"能干什么", feat_s:"全部功能都在游戏内的黑色面板里，点就行，不用敲命令。",
+    tut_h:"教程", tut_s:"六节，从装脚本到导出成品。",
+    dl_h:"下载与更新", dl_s:"脚本放 resources/script/ 目录，进游戏输入 !b 打开面板。",
+    dl_meta:"加密发布 · 约 600 KB",
+    dl_hint:"点上面按钮直接存成文件；手机端如果没反应，长按下面地址另存为。",
+    dl_src:"更新源", dl_src_note:"填一次，以后永久有效",
+    dl_src_hint:"设置 · 语言与更新 → ▸ 输入更新源网址 → 粘贴。默认已内置，不填也能自动更新。",
+    dl_backup:"备用更新源。GitHub 打不开时脚本会自己换到这条。",
+    cmd_h:"指令速查", cmd_s:"面板能做全部事，指令只是图快。", cmd_th1:"指令", cmd_th2:"作用",
+    log_h:"更新日志", log_s:"只列大改动。",
+    faq_h:"常见问题", faq_s:"踩过的坑都在这儿。",
+    foot1:"BuilderMaster · 免费发布 · 请勿售卖",
+    foot2:"本页面仅提供下载与说明，不含任何账号或授权系统",
+    features:[
+      ["建筑导入","支持 .mcstructure、.schem、.json、.db。分批加载，导大建筑也不卡界面。"],
+      ["建筑导出","框好选区一键导出，自动跳过空气，格式按文件名后缀自动切换。"],
+      ["玩家放置","调 player.buildBlock 一块块放下去，朝向、连接、重力都交给游戏处理。"],
+      ["选区工具","设 A / 设 B，或者直接选 16 / 32 / 64 立方，脚下为中心生成。"],
+      ["基础生成器","填充、空心、围墙、地板、平台、圆柱、球体、金字塔，一键成型。"],
+      ["撤销备份","导入前自动备份原方块，放错了点撤销就恢复，备份分批写入不卡顿。"],
+      ["水印","右下角浮动文字，内容自己改，蓝色静态或真正流动的彩色。"],
+      ["执行 JS","把 js 丢进脚本目录，面板里选中直接跑，做实验很方便。"],
+      ["中英双语","整个面板可以切英文，协议页也能切，界面文字全部跟着变。"],
+      ["自动更新","启动检查新版本，自动下载替换并重启，不用再手动换文件。"],
+      ["运行信息","右上角显示坐标、TPS、速度，文字不变不重绘，不吃帧数。"],
+      ["免费无授权","没有登录、没有注册码、没有到期，装上就能用到底。"]
+    ],
+    tutorial:[
+      { tab:"① 安装", title:"装脚本", steps:[
+        ["找到目录","用文件管理器进到存档目录的资源包，路径是 <code>resources/script/</code>，没有这个文件夹就自己建一个。"],
+        ["放进去","把下载的 BuilderMaster.js 直接拖进 script 文件夹，名字别改。"],
+        ["重进世界","退出存档再进去，聊天栏会打出 BuilderMaster v7.3 已加载。"],
+        ["打开面板","输入 <code>!b</code>，或者点左边的脚本菜单 → 建筑。"],
+      ], note:"script 目录里只能有一份 BuilderMaster，旧版本要删掉，否则两个脚本会互相抢事件，表现为点不动、刷屏。"},
+      { tab:"② 选区", title:"框出一块地方", steps:[
+        ["手动设点","站到长方体两个角，分别点「设 A 点」「设 B 点」，面板会显示体积。"],
+        ["快速选区","懒的话直接点 16 / 32 / 64，以你脚下为中心生成一个立方选区。"],
+        ["确认范围","点「选区信息」看一眼坐标和格数，对不上就重设。"],
+      ], note:"选区最大别超过 12 万格，超过会分批处理，慢是正常的。"},
+      { tab:"③ 导入", title:"导入建筑文件", steps:[
+        ["放文件","把 .mcstructure / .schem / .json 放进 <code>BuilderMaster/build/</code>。"],
+        ["选文件","面板点「导入」→ 列表里点文件名。"],
+        ["看进度","右上角有百分比，聊天栏在 25% / 50% / 75% 各报一次。准备阶段不会卡界面。"],
+        ["等完成","结束会提示落地多少块；失败的方块会单独列出来。"],
+      ], note:"导入前会自动备份原方块到 <code>BuilderMaster/.buildtool/undo.json</code>，放错了能撤销。"},
+      { tab:"④ 导出", title:"导出你的建筑", steps:[
+        ["框选区","照第二节把要导出的范围框好。"],
+        ["选格式","文件名带 <code>.schem</code> 是 Sponge 格式，带 <code>.mcstructure</code> 是基岩结构，不带后缀默认 .db。"],
+        ["点导出","面板点「导出」，自动跳过空气方块。"],
+        ["取文件","导完在 <code>BuilderMaster/build/</code> 里拿，可以直接发给别人导入。"],
+      ], note:"导出速度可以在设置里调，默认 1200 格/秒，卡就调低。"},
+      { tab:"⑤ 生成器", title:"不用文件也能造", steps:[
+        ["先选区","生成器都用当前选区当范围。"],
+        ["选形状","填充、空心、围墙、地板、平台、圆柱、球体、金字塔都在「建造」页。"],
+        ["点下去","直接生成，过程走玩家放置，方块朝向和连接都正常。"],
+      ], note:"围墙是沿选区四条边立起来，高度在提示里输入。"},
+      { tab:"⑥ 水印与更新", title:"个性化与升级", steps:[
+        ["改水印","主页 → 更多功能 → 水印，文字自己写，颜色选蓝色或流动彩色。"],
+        ["执行 JS","把 js 文件放进 <code>BuilderMaster/js/</code>，更多功能里选中就能跑。"],
+        ["检查更新","设置 · 语言与更新 → 检查更新，发现新版自动下载替换。"],
+        ["切语言","同一页第一行可以切中文 / English。"],
+      ], note:"更新源默认已内置，一般不用管；换网络环境后如果检查失败，手动下载新版覆盖即可，存档数据不受影响。"}
+    ],
+    cmds:[
+      ["!b","打开建筑面板"],
+      ["!bhelp","列出全部指令"],
+      ["!bc 16","以脚下为中心框 16 格立方选区"],
+      ["!bimport","直接进导入文件列表"],
+      ["!bexport","导出当前选区"],
+      ["!bplace player","切成玩家放置，api 切回直接改方块"],
+      ["!bupdate","手动检查更新"],
+      ["!bver","看当前版本号"],
+      ["!blang","中英文界面切换"],
+      ["!buidebug","面板点不动时用来排查"]
+    ],
+    logs:[
+      ["v7.3","当前版本",["固定更新地址，以后不用再换链接","更新源支持网页形式的版本清单"]],
+      ["v7.0 – 7.2","",["更新改镜像链：多个地址轮流查，取版本号最高的","版本面板没检查过时显示「未检查」，不再把当前版本当最新"]],
+      ["v6.9","",["加密包也能正确识别版本号，不再误判「不是版本信息」"]],
+      ["v6.8","",["新增玩家放置：换手持物品后调 player.buildBlock 逐块放","选区填充也拆成逐块，全程零命令"]],
+      ["v6.7","",["导入与填充期间关闭命令回显，聊天栏不再刷「N 个方块已填充」"]],
+      ["v6.6","",["中英双语，公告页同步翻译","版本检测与自动更新"]],
+      ["v6.4 – 6.5","",["导入改后台分批准备，不再卡死界面","卡顿自动降速，撤销备份分批写入","修公告按钮点不动"]]
+    ],
+    faqs:[
+      ["聊天栏一直刷「3 个方块已填充」","那是 fill 命令的回执，v6.7 之后导入和填充期间会自动关掉命令回显。如果还在刷，说明 script 目录里还留着旧版脚本，删掉旧的只留一份就行。"],
+      ["面板点不动、界面卡住","先确认只装了一份 BuilderMaster。还是不行就输入 !buidebug 看界面状态，把输出发出来。"],
+      ["导入的方块朝向不对、栅栏不连","用「玩家放置」模式（默认就是），别用 !bplace api。玩家放置走的是游戏自己的放置逻辑，朝向和连接由游戏算。"],
+      ["检查更新一直失败","GitHub 在某些网络下打不开，脚本会自动换到备用更新源。两条都不通时手动下载新版覆盖，存档数据不受影响。"],
+      ["能拿去卖吗","不能。水印默认写着「BuilderMaster公益 · 仅供演示，不售卖」，工具本身免费，别拿去收费。"]
+    ]
+  },
+  en: {
+    nav_features:"Features", nav_tutorial:"Tutorial", nav_download:"Download", nav_cmd:"Commands", nav_log:"Changelog", nav_faq:"FAQ",
+    tag:"NetEase Minecraft · RunAway JS BUILD TOOL",
+    lead:"Import, export, selection, generators and watermark — all in one panel. No commands to memorise. Free, forever.",
+    btn_download:"Download JS", btn_download2:"Download BuilderMaster.js", btn_tutorial:"Read tutorial",
+    copy:"Copy", copied:"Copied", downloading:"Downloading…", dl_fail:"Download failed, long-press the URL instead",
+    feat_h:"What it does", feat_s:"Everything lives in the in-game dark panel. Tap, don't type.",
+    tut_h:"Tutorial", tut_s:"Six short chapters, from install to export.",
+    dl_h:"Download & update", dl_s:"Drop the script into resources/script/, then type !b in chat.",
+    dl_meta:"Encrypted · about 600 KB",
+    dl_hint:"The button saves the file directly. On mobile, long-press the URL below if it does nothing.",
+    dl_src:"Update source", dl_src_note:"Set it once, valid forever",
+    dl_src_hint:"Settings · Language & update → Set update URL → paste. It is built in already, so this is optional.",
+    dl_backup:"Backup update source. The script switches to it when GitHub is unreachable.",
+    cmd_h:"Command cheat sheet", cmd_s:"The panel does everything; commands are just faster.",
+    cmd_th1:"Command", cmd_th2:"What it does",
+    log_h:"Changelog", log_s:"Major changes only.",
+    faq_h:"FAQ", faq_s:"Every pit we already fell into.",
+    foot1:"BuilderMaster · Free release · Not for sale",
+    foot2:"This page only hosts downloads and docs. No accounts, no licensing.",
+    features:[
+      ["Import","Supports .mcstructure, .schem, .json and .db. Chunked loading, so big builds don't freeze the UI."],
+      ["Export","Select an area and export in one tap. Air is skipped, format follows the file extension."],
+      ["Player place","Calls player.buildBlock block by block, so facing, connections and gravity are handled by the game."],
+      ["Selection","Set point A / B, or pick 16 / 32 / 64 cubes centred on you."],
+      ["Generators","Fill, hollow, walls, floor, platform, cylinder, sphere, pyramid — one tap each."],
+      ["Undo backup","Blocks are backed up before import; one tap restores them. Backup writes are chunked."],
+      ["Watermark","Floating text in the corner. Edit the content, pick static blue or truly animated rainbow."],
+      ["Run JS","Drop a js file in the script folder and run it straight from the panel."],
+      ["Bilingual","Switch the whole panel to English, including the notice page."],
+      ["Auto update","Checks on start, downloads, replaces and restarts by itself."],
+      ["HUD","Coordinates, TPS and speed in the corner. Redraws only when text changes."],
+      ["Free, no licence","No login, no code, no expiry. Install and use it."]
+    ],
+    tutorial:[
+      { tab:"① Install", title:"Install the script", steps:[
+        ["Find the folder","Open your world folder and go to <code>resources/script/</code>. Create it if missing."],
+        ["Drop it in","Copy BuilderMaster.js into that folder. Keep the file name."],
+        ["Reload the world","Leave and re-enter the world; chat prints BuilderMaster v7.3 loaded."],
+        ["Open the panel","Type <code>!b</code>, or use the in-game script menu."]
+      ], note:"Keep exactly one copy of BuilderMaster in script/. Old versions fight over events, which shows up as taps doing nothing."},
+      { tab:"② Select", title:"Select an area", steps:[
+        ["Set corners","Stand at two opposite corners and tap Set A / Set B. The panel shows the volume."],
+        ["Quick cube","Or tap 16 / 32 / 64 to make a cube centred on you."],
+        ["Check it","Tap Selection info to confirm the coordinates and block count."]
+      ], note:"Keep selections under ~120k blocks; anything bigger is processed in batches and will be slower."},
+      { tab:"③ Import", title:"Import a build", steps:[
+        ["Copy the file","Put .mcstructure / .schem / .json into <code>BuilderMaster/build/</code>."],
+        ["Pick it","Panel → Import → tap the file name."],
+        ["Watch progress","Percentage sits in the corner; chat reports 25% / 50% / 75%. The UI stays responsive."],
+        ["Wait for the end","You get a placed-block count; failures are listed separately."]
+      ], note:"Blocks are backed up to <code>BuilderMaster/.buildtool/undo.json</code> before placing, so you can undo."},
+      { tab:"④ Export", title:"Export your build", steps:[
+        ["Select first","Frame the area as in chapter two."],
+        ["Pick a format","<code>.schem</code> for Sponge, <code>.mcstructure</code> for Bedrock structure, no suffix defaults to .db."],
+        ["Export","Tap Export; air blocks are skipped automatically."],
+        ["Grab the file","It lands in <code>BuilderMaster/build/</code> and can be shared."]
+      ], note:"Export speed is adjustable, 1200 blocks/s by default; lower it if the game stutters."},
+      { tab:"⑤ Build", title:"Generate without files", steps:[
+        ["Select first","Generators use the current selection as their bounds."],
+        ["Pick a shape","Fill, hollow, walls, floor, platform, cylinder, sphere and pyramid are on the Build page."],
+        ["Tap","It builds through player placement, so orientation and connections are correct."]
+      ], note:"Walls rise along the four edges of the selection; you enter the height when prompted."},
+      { tab:"⑥ Extras", title:"Watermark & updates", steps:[
+        ["Watermark","Home → More → Watermark. Your own text, static blue or animated rainbow."],
+        ["Run JS","Put a js file in <code>BuilderMaster/js/</code> and pick it under More."],
+        ["Check updates","Settings · Language & update → Check for updates; new builds download and replace automatically."],
+        ["Switch language","The first row on that page toggles 中文 / English."]
+      ], note:"The update source is built in. If a check fails on some network, just download the new build manually — your worlds are untouched."}
+    ],
+    cmds:[
+      ["!b","Open the building panel"],
+      ["!bhelp","List every command"],
+      ["!bc 16","Select a 16-block cube centred on you"],
+      ["!bimport","Jump to the import file list"],
+      ["!bexport","Export the current selection"],
+      ["!bplace player","Switch to player placement; api goes back to direct set"],
+      ["!bupdate","Check for updates now"],
+      ["!bver","Show the current version"],
+      ["!blang","Toggle Chinese / English"],
+      ["!buidebug","Dump UI state when the panel won't respond"]
+    ],
+    logs:[
+      ["v7.3","current",["Fixed update URL — no more changing links","Update source accepts a web page as the version list"]],
+      ["v7.0 – 7.2","",["Mirror chain: tries several URLs and takes the highest version","Version panel shows “not checked” instead of pretending current is latest"]],
+      ["v6.9","",["Encrypted builds now report their version correctly"]],
+      ["v6.8","",["Player placement: swaps the held item and calls player.buildBlock","Area fills are expanded block by block, zero commands"]],
+      ["v6.7","",["Command feedback is muted during import and fill — no more chat spam"]],
+      ["v6.6","",["Chinese / English switch","Version check and auto update"]],
+      ["v6.4 – 6.5","",["Import prepares in background chunks — no more frozen UI","Auto slow-down on lag; undo backup is chunked","Fixed unresponsive notice buttons"]]
+    ],
+    faqs:[
+      ["Chat keeps printing “3 blocks filled”","That is the fill command receipt. Since v6.7 command feedback is muted during import and fill. If it still happens, an old copy of the script is still in script/ — delete it."],
+      ["The panel doesn't respond","Make sure only one BuilderMaster is installed. If it persists, run !buidebug and share the output."],
+      ["Blocks face the wrong way / fences don't connect","Use player placement (the default). Don't switch to !bplace api — the game handles orientation only through real placement."],
+      ["Update check always fails","GitHub is unreachable on some networks; the script falls back to the backup source. If both fail, download the new build manually."],
+      ["Can I sell it?","No. The watermark reads “BuilderMaster · demo only, not for sale”. The tool itself is free."]
+    ]
+  }
+};
+
+var JS_URL = "https://wuxiaohax114514.github.io/buildermaster/BuilderMaster.js";
+var RAW_URL = "https://raw.githubusercontent.com/WuXiaoHax114514/buildermaster/main/BuilderMaster.js";
+var lang = localStorage.getItem("bm_lang") || ((navigator.language || "").toLowerCase().indexOf("zh") === 0 ? "zh" : "zh");
+
+function $(id){ return document.getElementById(id); }
+function toast(msg){
+  var t = $("toast");
+  t.textContent = msg;
+  t.classList.add("on");
+  clearTimeout(t._t);
+  t._t = setTimeout(function(){ t.classList.remove("on"); }, 1600);
+}
+
+function render(){
+  var d = I18N[lang];
+  document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    var k = el.getAttribute("data-i18n");
+    if (d[k]) el.textContent = d[k];
+  });
+  $("langBtn").textContent = lang === "zh" ? "EN" : "中文";
+
+  /* 功能卡片 */
+  $("featGrid").innerHTML = d.features.map(function(f){
+    return '<div class="card"><div class="ico">◆</div><h3>' + f[0] + '</h3><p>' + f[1] + '</p></div>';
+  }).join("");
+
+  /* 教程 tab */
+  $("tutTabs").innerHTML = d.tutorial.map(function(t, i){
+    return '<button class="tab' + (i === 0 ? " on" : "") + '" data-i="' + i + '">' + t.tab + '</button>';
+  }).join("");
+  $("tutPanels").innerHTML = d.tutorial.map(function(t, i){
+    var lis = t.steps.map(function(s){
+      return '<li><strong>' + s[0] + '</strong><br>' + s[1] + '</li>';
+    }).join("");
+    return '<div class="panel' + (i === 0 ? " on" : "") + '"><h3>' + t.title + '</h3><ol class="steps">' + lis +
+      '</ol><p class="note">' + t.note + '</p></div>';
+  }).join("");
+  $("tutTabs").querySelectorAll(".tab").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var i = +btn.getAttribute("data-i");
+      $("tutTabs").querySelectorAll(".tab").forEach(function(b){ b.classList.remove("on"); });
+      btn.classList.add("on");
+      $("tutPanels").querySelectorAll(".panel").forEach(function(p, j){
+        p.classList.toggle("on", j === i);
+      });
+    });
+  });
+
+  /* 指令表 */
+  $("cmdBody").innerHTML = d.cmds.map(function(c){
+    return '<tr><td><code>' + c[0] + '</code></td><td>' + c[1] + '</td></tr>';
+  }).join("");
+
+  /* 日志 */
+  $("logBox").innerHTML = d.logs.map(function(l){
+    var ul = l[2].map(function(x){ return "<li>" + x + "</li>"; }).join("");
+    return '<div class="item"><h4>' + l[0] + (l[1] ? '<em>' + l[1] + '</em>' : '') + '</h4><ul>' + ul + '</ul></div>';
+  }).join("");
+
+  /* FAQ */
+  $("faqBox").innerHTML = d.faqs.map(function(f, i){
+    return '<details' + (i === 0 ? " open" : "") + '><summary>' + f[0] + '</summary><p>' + f[1] + '</p></details>';
+  }).join("");
+
+  bindCopy();
+}
+
+function bindCopy(){
+  document.querySelectorAll(".copy").forEach(function(btn){
+    btn.onclick = function(){
+      var text = btn.getAttribute("data-copy") || "";
+      var done = function(){ toast(I18N[lang].copied); };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(done, fallback);
       } else { fallback(); }
-      function fallback() {
-        var ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand('copy'); done(); } catch (e) {}
+      function fallback(){
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); done(); } catch(e) {}
         document.body.removeChild(ta);
       }
-    });
+    };
   });
+}
+
+/* 直接下载：先抓成 blob 存盘，失败再退回直链 */
+function doDownload(btn){
+  var d = I18N[lang];
+  var old = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = d.downloading;
+  var finish = function(){ btn.disabled = false; btn.textContent = old; };
+  function viaLink(){
+    var a = document.createElement("a");
+    a.href = JS_URL;
+    a.download = "BuilderMaster.js";
+    a.target = "_blank";
+    a.rel = "noopener";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    finish();
+  }
+  if (!window.fetch) { viaLink(); return; }
+  fetch(RAW_URL).then(function(r){
+    if (!r.ok) throw new Error("http " + r.status);
+    return r.blob();
+  }).then(function(blob){
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "BuilderMaster.js";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    finish();
+    toast("BuilderMaster.js");
+  }).catch(function(){ viaLink(); });
+}
+
+$("downloadBtn").addEventListener("click", function(){ doDownload(this); });
+$("downloadBtn2").addEventListener("click", function(){ doDownload(this); });
+$("langBtn").addEventListener("click", function(){
+  lang = lang === "zh" ? "en" : "zh";
+  localStorage.setItem("bm_lang", lang);
+  render();
+});
+
+render();
 </script>
 </body>
 </html>
