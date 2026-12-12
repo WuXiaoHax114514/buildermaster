@@ -147,6 +147,15 @@
 
   footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--dim);font-size:12.5px;text-align:center}
   footer span{display:block;margin-bottom:6px}
+  .about-card{border:1px solid var(--line);border-radius:16px;padding:6px 18px;background:rgba(255,255,255,.02)}
+  .about-row{display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:14px}
+  .about-row:last-child{border-bottom:0}
+  .about-row .k{color:var(--dim);min-width:84px;font-size:13px}
+  .about-row .v{color:#EAEAEA}
+  .author{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;padding:6px 12px 6px 6px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);transition:.18s}
+  .author:hover{background:rgba(255,255,255,.1);transform:translateY(-1px)}
+  .author .avatar{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:linear-gradient(135deg,#FF7AA8,#7AC7FF);color:#111;font-weight:700}
+  .author .go{font-size:12px;color:#8CD8FF}
   .toast{
     position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);z-index:50;
     background:#fff;color:#08080a;border-radius:10px;padding:9px 18px;font-size:13px;font-weight:600;
@@ -278,12 +287,12 @@
         <a class="author" id="biliLink" href="https://search.bilibili.com/all?keyword=%E5%90%B4%E5%B0%8Fawa" target="_blank" rel="noopener">
           <span class="avatar">吴</span>
           <span class="aname">吴小awa</span>
-          <span class="go">B 站主页 ↗</span>
+          <span class="go" data-i18n="about_go">B 站主页 ↗</span>
         </a>
       </div>
-      <div class="about-row"><span class="k" data-i18n="about_ver">当前版本</span><span class="v">v8.0</span></div>
+      <div class="about-row"><span class="k" data-i18n="about_ver">当前版本</span><span class="v" id="aboutVer">v8.0</span></div>
       <div class="about-row"><span class="k" data-i18n="about_free">授权</span><span class="v" data-i18n="about_free_v">免费发布，永久免费，禁止倒卖</span></div>
-      <div class="about-row"><span class="k" data-i18n="about_mail">反馈</span><span class="v">B 站私信 / 视频评论区</span></div>
+      <div class="about-row"><span class="k" data-i18n="about_mail">反馈</span><span class="v" data-i18n="about_fb_v">B 站私信 / 视频评论区</span></div>
     </div>
   </div>
 </section>
@@ -301,7 +310,9 @@
 /* ============ 文案 ============ */
 var I18N = {
   zh: {
-    nav_features:"功能", nav_tutorial:"教程", nav_download:"下载", nav_cmd:"指令", nav_log:"更新日志", nav_faq:"常见问题",
+    nav_features:"功能", nav_tutorial:"教程", nav_download:"下载", nav_cmd:"指令", nav_log:"更新日志", nav_faq:"常见问题", nav_about:"关于",
+    about_h:"关于", about_s:"一个人维护的小工具，有问题直接 B 站找我。", about_author:"作者", about_ver:"当前版本", about_mail:"反馈",
+    about_free:"授权", about_free_v:"免费发布，永久免费，禁止倒卖", about_go:"B 站主页 ↗", about_fb_v:"B 站私信 / 视频评论区",
     tag:"网易我的世界 · 跑路科技 JS 建筑工具",
     lead:"导入、导出、选区、生成器、水印，全套面板操作，不用记指令。免费发布，永久免费。",
     btn_download:"直接下载 JS", btn_download2:"下载 BuilderMaster.js", btn_tutorial:"看教程",
@@ -329,6 +340,11 @@ var I18N = {
       ["水印","右下角浮动文字，内容自己改，蓝色静态或真正流动的彩色。"],
       ["执行 JS","把 js 丢进脚本目录，面板里选中直接跑，做实验很方便。"],
       ["中英双语","整个面板可以切英文，协议页也能切，界面文字全部跟着变。"],
+      ["BuilderMaster 格式","自带 .bmf 格式（v2），存方块状态和 NBT：命令方块内容、告示牌文字、箱子物品都带得走。"],
+      ["更多格式","mcstructure / schem / schematic / bdx / mcworld 直接读，后缀写错也能按文件头自动认。"],
+      ["发包导入","实验功能：方块更新直接发给其他玩家，自己视角先不落地，别人那边实时看到在盖。"],
+      ["屏蔽聊天栏","导入期间自己的提示和指令回执全部拦掉，只在结束时说一句完成了。"],
+      ["不卡了","右上角信息条 500ms 刷一次、水印彩色 350ms 推一次色相，Text 数量也砍了三分之一。"],
       ["自动更新","启动检查新版本，自动下载替换并重启，不用再手动换文件。"],
       ["运行信息","右上角显示坐标、TPS、速度，文字不变不重绘，不吃帧数。"],
       ["免费无授权","没有登录、没有注册码、没有到期，装上就能用到底。"]
@@ -407,7 +423,9 @@ var I18N = {
     ]
   },
   en: {
-    nav_features:"Features", nav_tutorial:"Tutorial", nav_download:"Download", nav_cmd:"Commands", nav_log:"Changelog", nav_faq:"FAQ",
+    nav_features:"Features", nav_tutorial:"Tutorial", nav_download:"Download", nav_cmd:"Commands", nav_log:"Changelog", nav_faq:"FAQ", nav_about:"About",
+    about_h:"About", about_s:"Maintained by one person — find me on Bilibili if anything breaks.", about_author:"Author", about_ver:"Version", about_mail:"Feedback",
+    about_free:"License", about_free_v:"Free forever, resale prohibited", about_go:"Bilibili profile ↗", about_fb_v:"Bilibili DM / video comments",
     tag:"NetEase Minecraft · RunAway JS BUILD TOOL",
     lead:"Import, export, selection, generators and watermark — all in one panel. No commands to memorise. Free, forever.",
     btn_download:"Download JS", btn_download2:"Download BuilderMaster.js", btn_tutorial:"Read tutorial",
