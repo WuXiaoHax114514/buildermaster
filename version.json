@@ -1,1 +1,1 @@
-{"version": "8.6", "code": 860, "url": "https://wuxiaohax114514.github.io/buildermaster/BuilderMaster.js", "notes": "v8.6：新增 litematic / ldl / ibi / txt 支持"}
+{"version": "8.7", "code": 870, "url": "https://wuxiaohax114514.github.io/buildermaster/BuilderMaster.js", "notes": "v8.7：修复 schem/mcstructure/litematic 导入失败，新增 !bdetect 诊断"}
