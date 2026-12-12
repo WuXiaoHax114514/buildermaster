@@ -411,7 +411,7 @@ footer{border-top:1px solid rgba(255,255,255,.08)}
       <a href="#about" data-i18n="nav_about">关于</a>
     </div>
     <div class="right">
-      <span class="ver">v8.5</span>
+      <span class="ver">v8.6</span>
       <button class="lang" id="langBtn">EN</button>
     </div>
   </div>
@@ -453,7 +453,7 @@ footer{border-top:1px solid rgba(255,255,255,.08)}
     <div class="dlbox">
       <div class="dlrow">
         <strong>BuilderMaster.js</strong>
-        <span class="pill">v8.5</span>
+        <span class="pill">v8.6</span>
         <span style="color:var(--dim);font-size:12.5px" data-i18n="dl_meta">加密发布 · 约 620 KB</span>
       </div>
       <button class="btn primary" id="downloadBtn2" data-i18n="btn_download2">下载 BuilderMaster.js</button>
@@ -542,7 +542,7 @@ footer{border-top:1px solid rgba(255,255,255,.08)}
     <div class="vgrid" id="vGrid"></div>
 
     <div class="about-card" style="margin-top:22px">
-      <div class="about-row"><span class="k" data-i18n="about_ver">当前版本</span><span class="v" id="aboutVer">v8.5</span></div>
+      <div class="about-row"><span class="k" data-i18n="about_ver">当前版本</span><span class="v" id="aboutVer">v8.6</span></div>
       <div class="about-row"><span class="k" data-i18n="about_free">授权</span><span class="v" data-i18n="about_free_v">免费发布，永久免费，禁止倒卖</span></div>
       <div class="about-row"><span class="k" data-i18n="about_mail">反馈</span><span class="v" data-i18n="about_fb_v">B 站私信 / 视频评论区</span></div>
     </div>
@@ -595,7 +595,7 @@ var I18N = {
       ["执行 JS","把 js 丢进脚本目录，面板里选中直接跑，做实验很方便。"],
       ["中英双语","整个面板可以切英文，协议页也能切，界面文字全部跟着变。"],
       ["BuilderMaster 格式","自带 .bmf 格式（v2），存方块状态和 NBT：命令方块内容、告示牌文字、箱子物品都带得走。"],
-      ["更多格式","mcstructure / schem / schematic / bdx / kbdx / mcworld 直接读，后缀写错也能按文件头自动认。"],
+      ["更多格式","bmf / bdx / kbdx / litematic / ldl / ibi / txt / mcstructure / schem / schematic / mcworld 直接读，后缀写错也能按文件头自动认。"],
       ["发包导入","实验功能：方块更新直接发给其他玩家，自己视角先不落地，别人那边实时看到在盖。"],
       ["屏蔽聊天栏","导入期间自己的提示和指令回执全部拦掉，只在结束时说一句完成了。"],
       ["不卡了","右上角信息条 500ms 刷一次、水印彩色 350ms 推一次色相，Text 数量也砍了三分之一。"],
@@ -607,7 +607,7 @@ var I18N = {
       { tab:"① 安装", title:"装脚本", steps:[
         ["找到目录","用文件管理器进到存档目录的资源包，路径是 <code>resources/script/</code>，没有这个文件夹就自己建一个。"],
         ["放进去","把下载的 BuilderMaster.js 直接拖进 script 文件夹，名字别改。"],
-        ["重进世界","退出存档再进去，聊天栏会打出 BuilderMaster v8.5 已加载。"],
+        ["重进世界","退出存档再进去，聊天栏会打出 BuilderMaster v8.6 已加载。"],
         ["打开面板","输入 <code>!b</code>，或者点左边的脚本菜单 → 建筑。"],
       ], note:"script 目录里只能有一份 BuilderMaster，旧版本要删掉，否则两个脚本会互相抢事件，表现为点不动、刷屏。"},
       { tab:"② 选区", title:"框出一块地方", steps:[
@@ -655,7 +655,11 @@ var I18N = {
       ["!buidebug","面板点不动时用来排查"]
     ],
     logs:[
-      ["v8.5","当前版本",["新增 .kbdx 支持：这种各家工具自己起的后缀，脚本不猜名字，直接拆内容——文本 JSON、zip（含 bdx / json / mcstructure）、gzip、裸 NBT、BDX 五条路依次试",
+      ["v8.6","当前版本",["新增 .litematic：直接读红石投影的建筑文件，多区域自动拼接，朝向、半砖、楼梯、栅栏连接这些方块状态原样还原",
+        "新增 .ldl / .ibi / .txt：前两个不猜后缀、按内容嗅探；txt 支持「x y z id」「x,y,z,id」「id x y z」三种写法和 id[k=v] 属性",
+        "格式总览：bmf / bdx / kbdx / litematic / ldl / ibi / txt / mcstructure / schem / schematic / mcworld / json",
+        "修：区域边缘有空位时尺寸被缩掉一圈，现在完整保留"]],
+      ["v8.5","",["新增 .kbdx 支持：这种各家工具自己起的后缀，脚本不猜名字，直接拆内容——文本 JSON、zip（含 bdx / json / mcstructure）、gzip、裸 NBT、BDX 五条路依次试",
         "认不出来会说人话：报出文件头字节和试过的每一条，方便补规则，不会甩一句「解析失败」",
         "导入列表、文件夹列表都会显示 .kbdx，标签是 [kbdx]"]],
       ["v8.4","",["去掉「未知方块自动取前半截」：本版本没有的方块不再改名，原样尝试放置，放不上就是放不上",
@@ -726,7 +730,7 @@ var I18N = {
       ["Run JS","Drop a js file in the script folder and run it straight from the panel."],
       ["Bilingual","Switch the whole panel to English, including the notice page."],
       ["BuilderMaster format",".bmf (v2) keeps block states and NBT: command block commands, sign text, chest contents."],
-      ["More formats","Reads mcstructure / schem / schematic / bdx / kbdx / mcworld, and sniffs the header if the suffix is wrong."],
+      ["More formats","Reads bmf / bdx / kbdx / litematic / ldl / ibi / txt / mcstructure / schem / schematic / mcworld, and sniffs the header if the suffix is wrong."],
       ["Packet import","Experimental: updates go to other players only; your own view stays clean until it finishes."],
       ["Chat shield","Our own messages and command feedback are swallowed while importing."],
       ["Far less lag","HUD every 500 ms, watermark hue every 350 ms, one third fewer Text objects."],
@@ -738,7 +742,7 @@ var I18N = {
       { tab:"① Install", title:"Install the script", steps:[
         ["Find the folder","Open your world folder and go to <code>resources/script/</code>. Create it if missing."],
         ["Drop it in","Copy BuilderMaster.js into that folder. Keep the file name."],
-        ["Reload the world","Leave and re-enter the world; chat prints BuilderMaster v8.5 loaded."],
+        ["Reload the world","Leave and re-enter the world; chat prints BuilderMaster v8.6 loaded."],
         ["Open the panel","Type <code>!b</code>, or use the in-game script menu."]
       ], note:"Keep exactly one copy of BuilderMaster in script/. Old versions fight over events, which shows up as taps doing nothing."},
       { tab:"② Select", title:"Select an area", steps:[
@@ -786,7 +790,11 @@ var I18N = {
       ["!buidebug","Dump UI state when the panel won't respond"]
     ],
     logs:[
-      ["v8.5","current",["Added .kbdx: instead of guessing what the suffix means, the script tries the content five ways — plain JSON, zip (with bdx / json / mcstructure inside), gzip, raw NBT, then the engine BDX API",
+      ["v8.6","current",["Added .litematic: reads Litematica files directly, merges multiple regions, keeps block states (facing, slabs, stairs, fences)",
+        "Added .ldl / .ibi / .txt: the first two are sniffed by content instead of suffix; txt accepts \"x y z id\", \"x,y,z,id\" and \"id x y z\" plus id[k=v] properties",
+        "Format overview: bmf / bdx / kbdx / litematic / ldl / ibi / txt / mcstructure / schem / schematic / mcworld / json",
+        "Fixed: region edges with empty space no longer shrink the size"]],
+      ["v8.5","",["Added .kbdx: instead of guessing what the suffix means, the script tries the content five ways — plain JSON, zip (with bdx / json / mcstructure inside), gzip, raw NBT, then the engine BDX API",
         "Failures read like a sentence: the header bytes and every attempt are printed, so a new rule is easy to add",
         "Import and file lists show .kbdx with a [kbdx] tag"]],
       ["v8.4","",["Removed the id-prefix fallback: unknown ids are no longer rewritten, they are simply placed as-is",
