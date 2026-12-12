@@ -156,6 +156,30 @@
   .author:hover{background:rgba(255,255,255,.1);transform:translateY(-1px)}
   .author .avatar{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:linear-gradient(135deg,#FF7AA8,#7AC7FF);color:#111;font-weight:700}
   .author .go{font-size:12px;color:#8CD8FF}
+  .upcard{border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));padding:22px}
+  .up-head{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .up-avatar{width:104px;height:104px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.16);box-shadow:0 6px 24px rgba(0,0,0,.5)}
+  .up-info{flex:1;min-width:220px}
+  .up-name{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700;color:#fff;flex-wrap:wrap}
+  .up-name .lv b{font-size:11px;font-weight:700;color:#111;background:linear-gradient(135deg,#FF9C6B,#FFD36B);padding:2px 7px;border-radius:5px}
+  .up-name .uid{font-size:12px;color:var(--dim);font-weight:400}
+  .up-sign{margin:8px 0 12px;color:var(--sub);font-size:13.5px}
+  .up-acts{display:flex;gap:10px;flex-wrap:wrap}
+  .btn.sm{padding:8px 14px;font-size:13px}
+  .up-stats{display:flex;gap:26px;margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.07)}
+  .up-stats .st{display:flex;flex-direction:column;gap:3px}
+  .up-stats b{font-size:19px;color:#fff}
+  .up-stats span{font-size:12px;color:var(--dim)}
+  .up-snap{margin:12px 0 0;font-size:11.5px;color:#6E6E6E}
+  .subh{margin:30px 0 14px;font-size:15px;color:#DDD;font-weight:600}
+  .vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .vcard{display:block;text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:14px 14px 12px;background:rgba(255,255,255,.025);transition:.18s;position:relative;overflow:hidden}
+  .vcard:hover{border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.06);transform:translateY(-2px)}
+  .vcard .vp{font-size:11px;color:#8CD8FF;display:flex;gap:8px;margin-bottom:6px}
+  .vcard .vt{font-size:13.5px;color:#F0F0F0;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:38px}
+  .vcard .vm{margin-top:8px;font-size:11.5px;color:var(--dim)}
+  @media (max-width:760px){.vgrid{grid-template-columns:1fr 1fr}.up-avatar{width:76px;height:76px}}
+  @media (max-width:520px){.vgrid{grid-template-columns:1fr}}
   .toast{
     position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);z-index:50;
     background:#fff;color:#08080a;border-radius:10px;padding:9px 18px;font-size:13px;font-weight:600;
@@ -280,16 +304,36 @@
 <section id="about">
   <div class="wrap">
     <h2 data-i18n="about_h">关于</h2>
-    <p class="sub" data-i18n="about_s">一个人维护的小工具，有问题直接 B 站找我。</p>
-    <div class="about-card">
-      <div class="about-row">
-        <span class="k" data-i18n="about_author">作者</span>
-        <a class="author" id="biliLink" href="https://space.bilibili.com/3546636187863049" target="_blank" rel="noopener">
-          <span class="avatar">吴</span>
-          <span class="aname">吴小awa</span>
-          <span class="go" data-i18n="about_go">B 站主页 ↗</span>
-        </a>
+    <p class="sub" data-i18n="about_s">一个人维护的小工具，主页面在 B 站，视频和动态都在那边更新。</p>
+
+    <div class="upcard">
+      <div class="up-head">
+        <img class="up-avatar" src="images/avatar.jpg" alt="吴小awa" width="104" height="104">
+        <div class="up-info">
+          <div class="up-name">吴小awa
+            <span class="lv"><b>LV4</b></span>
+            <span class="uid">UID 3546636187863049</span>
+          </div>
+          <p class="up-sign">919191991919191991</p>
+          <div class="up-acts">
+            <a class="btn primary sm" id="biliLink" href="https://space.bilibili.com/3546636187863049" target="_blank" rel="noopener" data-i18n="up_home">B 站主页</a>
+            <a class="btn sm" href="https://space.bilibili.com/3546636187863049/dynamic" target="_blank" rel="noopener" data-i18n="up_dyn">看动态</a>
+            <a class="btn sm" href="https://space.bilibili.com/3546636187863049/video" target="_blank" rel="noopener" data-i18n="up_allv">全部视频</a>
+          </div>
+        </div>
       </div>
+      <div class="up-stats">
+        <div class="st"><b>7</b><span data-i18n="up_videos">投稿</span></div>
+        <div class="st"><b>81</b><span data-i18n="up_fans">粉丝</span></div>
+        <div class="st"><b>414</b><span data-i18n="up_follow">关注</span></div>
+      </div>
+      <p class="up-snap" data-i18n="up_snap">数据为 2026-12-12 抓取的快照，实时数字点进主页看。</p>
+    </div>
+
+    <h3 class="subh" data-i18n="up_vh">TA 的视频</h3>
+    <div class="vgrid" id="vGrid"></div>
+
+    <div class="about-card" style="margin-top:22px">
       <div class="about-row"><span class="k" data-i18n="about_ver">当前版本</span><span class="v" id="aboutVer">v8.0</span></div>
       <div class="about-row"><span class="k" data-i18n="about_free">授权</span><span class="v" data-i18n="about_free_v">免费发布，永久免费，禁止倒卖</span></div>
       <div class="about-row"><span class="k" data-i18n="about_mail">反馈</span><span class="v" data-i18n="about_fb_v">B 站私信 / 视频评论区</span></div>
@@ -311,7 +355,9 @@
 var I18N = {
   zh: {
     nav_features:"功能", nav_tutorial:"教程", nav_download:"下载", nav_cmd:"指令", nav_log:"更新日志", nav_faq:"常见问题", nav_about:"关于",
-    about_h:"关于", about_s:"一个人维护的小工具，有问题直接 B 站找我。", about_author:"作者", about_ver:"当前版本", about_mail:"反馈",
+    about_h:"关于", about_s:"一个人维护的小工具，主页面在 B 站，视频和动态都在那边更新。",
+    up_home:"B 站主页", up_dyn:"看动态", up_allv:"全部视频", up_videos:"投稿", up_fans:"粉丝", up_follow:"关注",
+    up_snap:"数据为 2026-12-12 抓取的快照，实时数字点进主页看。", up_vh:"TA 的视频", up_play:"播放", about_author:"作者", about_ver:"当前版本", about_mail:"反馈",
     about_free:"授权", about_free_v:"免费发布，永久免费，禁止倒卖", about_go:"B 站主页 ↗", about_fb_v:"B 站私信 / 视频评论区",
     tag:"网易我的世界 · 跑路科技 JS 建筑工具",
     lead:"导入、导出、选区、生成器、水印，全套面板操作，不用记指令。免费发布，永久免费。",
@@ -424,7 +470,9 @@ var I18N = {
   },
   en: {
     nav_features:"Features", nav_tutorial:"Tutorial", nav_download:"Download", nav_cmd:"Commands", nav_log:"Changelog", nav_faq:"FAQ", nav_about:"About",
-    about_h:"About", about_s:"Maintained by one person — find me on Bilibili if anything breaks.", about_author:"Author", about_ver:"Version", about_mail:"Feedback",
+    about_h:"About", about_s:"Maintained by one person — the channel lives on Bilibili, videos and posts update there.",
+    up_home:"Bilibili profile", up_dyn:"Posts", up_allv:"All videos", up_videos:"Videos", up_fans:"Followers", up_follow:"Following",
+    up_snap:"Snapshot taken 2026-12-12 — open the profile for live numbers.", up_vh:"Videos", up_play:"views", about_author:"Author", about_ver:"Version", about_mail:"Feedback",
     about_free:"License", about_free_v:"Free forever, resale prohibited", about_go:"Bilibili profile ↗", about_fb_v:"Bilibili DM / video comments",
     tag:"NetEase Minecraft · RunAway JS BUILD TOOL",
     lead:"Import, export, selection, generators and watermark — all in one panel. No commands to memorise. Free, forever.",
@@ -539,6 +587,21 @@ var I18N = {
 };
 
 var JS_URL = "https://wuxiaohax114514.github.io/buildermaster/BuilderMaster.js";
+
+/* B 站投稿快照：[BV 号, 标题, 播放量] —— 按发布时间倒序，改这里就能更新 */
+var VIDEOS = [
+  ["BV1tDuR6FE2Z","多人原版生存[挑战全成就] 第一期",117],
+  ["BV1xLf4BPEig","不知道在干啥",189],
+  ["BV1fxfwBJE3T","制裁创造神第一期,喜爆😭",900],
+  ["BV1xAFSzeE8e","我是标题",1545],
+  ["BV1uzfRBHE8i","制裁房间第13集",972],
+  ["BV1n189zjEFs","强势绕过单人游戏吗?有点意思",587],
+  ["BV1hngTzEEoy","666糖分超标",131]
+];
+function fmtNum(n){
+  if (n >= 10000) return (n / 10000).toFixed(1) + "万";
+  return String(n);
+}
 var RAW_URL = "https://raw.githubusercontent.com/WuXiaoHax114514/buildermaster/main/BuilderMaster.js";
 var lang = localStorage.getItem("bm_lang") || ((navigator.language || "").toLowerCase().indexOf("zh") === 0 ? "zh" : "zh");
 
@@ -559,6 +622,14 @@ function render(){
     if (d[k]) el.textContent = d[k];
   });
   $("langBtn").textContent = lang === "zh" ? "EN" : "中文";
+
+  /* UP 主视频 */
+  $("vGrid").innerHTML = VIDEOS.map(function(v){
+    return '<a class="vcard" href="https://www.bilibili.com/video/' + v[0] + '" target="_blank" rel="noopener">' +
+      '<div class="vp"><span>' + v[0] + '</span></div>' +
+      '<div class="vt">' + v[1] + '</div>' +
+      '<div class="vm">' + fmtNum(v[2]) + ' ' + d.up_play + '</div></a>';
+  }).join("");
 
   /* 功能卡片 */
   $("featGrid").innerHTML = d.features.map(function(f){
