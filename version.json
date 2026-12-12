@@ -1,1 +1,1 @@
-{"version": "8.1", "code": 810, "url": "https://wuxiaohax114514.github.io/buildermaster/BuilderMaster.js", "notes": "v8.1：导入时重力方块/花/作物排到最后；本版本没有的方块自动按前半截替换（store_bsjef → store）"}
+{"version":"8.2","code":820,"url":"https://wuxiaohax114514.github.io/buildermaster/BuilderMaster.js","notes":"v8.2：脚本四层随机加密加固；导入顺序与未知方块回退保持不变"}
