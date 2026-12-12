@@ -411,7 +411,7 @@ footer{border-top:1px solid rgba(255,255,255,.08)}
       <a href="#about" data-i18n="nav_about">关于</a>
     </div>
     <div class="right">
-      <span class="ver">v8.6</span>
+      <span class="ver">v8.7</span>
       <button class="lang" id="langBtn">EN</button>
     </div>
   </div>
@@ -453,7 +453,7 @@ footer{border-top:1px solid rgba(255,255,255,.08)}
     <div class="dlbox">
       <div class="dlrow">
         <strong>BuilderMaster.js</strong>
-        <span class="pill">v8.6</span>
+        <span class="pill">v8.7</span>
         <span style="color:var(--dim);font-size:12.5px" data-i18n="dl_meta">加密发布 · 约 620 KB</span>
       </div>
       <button class="btn primary" id="downloadBtn2" data-i18n="btn_download2">下载 BuilderMaster.js</button>
@@ -542,7 +542,7 @@ footer{border-top:1px solid rgba(255,255,255,.08)}
     <div class="vgrid" id="vGrid"></div>
 
     <div class="about-card" style="margin-top:22px">
-      <div class="about-row"><span class="k" data-i18n="about_ver">当前版本</span><span class="v" id="aboutVer">v8.6</span></div>
+      <div class="about-row"><span class="k" data-i18n="about_ver">当前版本</span><span class="v" id="aboutVer">v8.7</span></div>
       <div class="about-row"><span class="k" data-i18n="about_free">授权</span><span class="v" data-i18n="about_free_v">免费发布，永久免费，禁止倒卖</span></div>
       <div class="about-row"><span class="k" data-i18n="about_mail">反馈</span><span class="v" data-i18n="about_fb_v">B 站私信 / 视频评论区</span></div>
     </div>
@@ -607,7 +607,7 @@ var I18N = {
       { tab:"① 安装", title:"装脚本", steps:[
         ["找到目录","用文件管理器进到存档目录的资源包，路径是 <code>resources/script/</code>，没有这个文件夹就自己建一个。"],
         ["放进去","把下载的 BuilderMaster.js 直接拖进 script 文件夹，名字别改。"],
-        ["重进世界","退出存档再进去，聊天栏会打出 BuilderMaster v8.6 已加载。"],
+        ["重进世界","退出存档再进去，聊天栏会打出 BuilderMaster v8.7 已加载。"],
         ["打开面板","输入 <code>!b</code>，或者点左边的脚本菜单 → 建筑。"],
       ], note:"script 目录里只能有一份 BuilderMaster，旧版本要删掉，否则两个脚本会互相抢事件，表现为点不动、刷屏。"},
       { tab:"② 选区", title:"框出一块地方", steps:[
@@ -655,7 +655,12 @@ var I18N = {
       ["!buidebug","面板点不动时用来排查"]
     ],
     logs:[
-      ["v8.6","当前版本",["新增 .litematic：直接读红石投影的建筑文件，多区域自动拼接，朝向、半砖、楼梯、栅栏连接这些方块状态原样还原",
+      ["v8.7","当前版本",["修好「除了 json 什么都导入不了」：schem 的方块数据是带符号字节，旧解码把负数当成了继续读的标志，直接把整张图的索引读歪——这是绝大多数旧格式导入失败的真正原因",
+        "修 mcstructure：方块索引如果是单层写法、或者尺寸/调色板换了摆法，以前直接崩「map is not a function」，现在三种写法都认",
+        "修 litematic：64 位打包数据超出双精度范围后会被算错，现在按高低 32 位分开解，长条区域不再整块丢",
+        "新增 后缀和内容对不上时自动换解析器重试：改过后缀、工具瞎标的文件也能进，成功会提示一句",
+        "新增 !bdetect 文件名：报出引擎实际读到的字节、文件头、json/schem/mcstructure/litematic 各自的成败原因，导入失败先跑这个"]],
+      ["v8.6","",["新增 .litematic：直接读红石投影的建筑文件，多区域自动拼接，朝向、半砖、楼梯、栅栏连接这些方块状态原样还原",
         "新增 .ldl / .ibi / .txt：前两个不猜后缀、按内容嗅探；txt 支持「x y z id」「x,y,z,id」「id x y z」三种写法和 id[k=v] 属性",
         "格式总览：bmf / bdx / kbdx / litematic / ldl / ibi / txt / mcstructure / schem / schematic / mcworld / json",
         "修：区域边缘有空位时尺寸被缩掉一圈，现在完整保留"]],
@@ -742,7 +747,7 @@ var I18N = {
       { tab:"① Install", title:"Install the script", steps:[
         ["Find the folder","Open your world folder and go to <code>resources/script/</code>. Create it if missing."],
         ["Drop it in","Copy BuilderMaster.js into that folder. Keep the file name."],
-        ["Reload the world","Leave and re-enter the world; chat prints BuilderMaster v8.6 loaded."],
+        ["Reload the world","Leave and re-enter the world; chat prints BuilderMaster v8.7 loaded."],
         ["Open the panel","Type <code>!b</code>, or use the in-game script menu."]
       ], note:"Keep exactly one copy of BuilderMaster in script/. Old versions fight over events, which shows up as taps doing nothing."},
       { tab:"② Select", title:"Select an area", steps:[
@@ -790,7 +795,12 @@ var I18N = {
       ["!buidebug","Dump UI state when the panel won't respond"]
     ],
     logs:[
-      ["v8.6","current",["Added .litematic: reads Litematica files directly, merges multiple regions, keeps block states (facing, slabs, stairs, fences)",
+      ["v8.7","current",["Fixed 'nothing but json imports': schem block data is signed bytes and the old decoder treated negatives as a continuation flag, skewing the whole index map — the real cause behind most legacy-format failures",
+        "Fixed mcstructure: single-layer block indices and alternate size/palette layouts used to crash with \"map is not a function\"; all three shapes are now accepted",
+        "Fixed litematic: 64-bit packed data beyond double precision was decoded wrong; it is now split into high/low 32-bit halves, so long regions no longer vanish",
+        "Added automatic parser fallback when the suffix lies — renamed or mislabelled files still import, with a short notice",
+        "Added !bdetect <file>: prints the bytes the engine actually returned, the header, and why json/schem/mcstructure/litematic each failed. Run this first when an import fails"]],
+      ["v8.6","",["Added .litematic: reads Litematica files directly, merges multiple regions, keeps block states (facing, slabs, stairs, fences)",
         "Added .ldl / .ibi / .txt: the first two are sniffed by content instead of suffix; txt accepts \"x y z id\", \"x,y,z,id\" and \"id x y z\" plus id[k=v] properties",
         "Format overview: bmf / bdx / kbdx / litematic / ldl / ibi / txt / mcstructure / schem / schematic / mcworld / json",
         "Fixed: region edges with empty space no longer shrink the size"]],
