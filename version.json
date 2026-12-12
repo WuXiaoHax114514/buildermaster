@@ -1,1 +1,1 @@
-{"version":"8.2","code":820,"url":"https://wuxiaohax114514.github.io/buildermaster/BuilderMaster.js","notes":"v8.2：脚本四层随机加密加固；导入顺序与未知方块回退保持不变"}
+{"version":"8.3","code":830,"url":"https://wuxiaohax114514.github.io/buildermaster/BuilderMaster.js","notes":"v8.3：混淆+编码三重加固，带自我保护"}
