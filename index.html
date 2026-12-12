@@ -167,9 +167,10 @@
       <a href="#cmd" data-i18n="nav_cmd">指令</a>
       <a href="#log" data-i18n="nav_log">更新日志</a>
       <a href="#faq" data-i18n="nav_faq">常见问题</a>
+      <a href="#about" data-i18n="nav_about">关于</a>
     </div>
     <div class="right">
-      <span class="ver">v7.3</span>
+      <span class="ver">v8.0</span>
       <button class="lang" id="langBtn">EN</button>
     </div>
   </div>
@@ -267,6 +268,26 @@
   </div>
 </section>
 
+<section id="about">
+  <div class="wrap">
+    <h2 data-i18n="about_h">关于</h2>
+    <p class="sub" data-i18n="about_s">一个人维护的小工具，有问题直接 B 站找我。</p>
+    <div class="about-card">
+      <div class="about-row">
+        <span class="k" data-i18n="about_author">作者</span>
+        <a class="author" id="biliLink" href="https://search.bilibili.com/all?keyword=%E5%90%B4%E5%B0%8Fawa" target="_blank" rel="noopener">
+          <span class="avatar">吴</span>
+          <span class="aname">吴小awa</span>
+          <span class="go">B 站主页 ↗</span>
+        </a>
+      </div>
+      <div class="about-row"><span class="k" data-i18n="about_ver">当前版本</span><span class="v">v8.0</span></div>
+      <div class="about-row"><span class="k" data-i18n="about_free">授权</span><span class="v" data-i18n="about_free_v">免费发布，永久免费，禁止倒卖</span></div>
+      <div class="about-row"><span class="k" data-i18n="about_mail">反馈</span><span class="v">B 站私信 / 视频评论区</span></div>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
     <span data-i18n="foot1">BuilderMaster · 免费发布 · 请勿售卖</span>
@@ -358,10 +379,18 @@ var I18N = {
       ["!bupdate","手动检查更新"],
       ["!bver","看当前版本号"],
       ["!blang","中英文界面切换"],
+      ["!bshield","导入时屏蔽 / 恢复聊天栏"],
+      ["!bghost","发包导入开关（实验）"],
+      ["!bformat bmf","导出格式切成 BuilderMaster 格式"],
       ["!buidebug","面板点不动时用来排查"]
     ],
     logs:[
-      ["v7.3","当前版本",["固定更新地址，以后不用再换链接","更新源支持网页形式的版本清单"]],
+      ["v8.0","当前版本",["新格式：BuilderMaster 格式 .bmf（v2），带方块状态与 NBT，兼容读旧 DBBuild",
+        "格式覆盖 bdx / mcworld / mcstructure / schem / schematic，后缀不对按文件头认",
+        "新增发包导入：只发给别人，自己视角先不落地（引擎没有接口会自动降级）",
+        "新增屏蔽聊天栏：导入期间提示和回执全拦，结束只报一句",
+        "修卡顿：右上角信息条改 500ms，水印彩色 350ms、分段 3、颜色没变就不重写"]],
+      ["v7.3","",["固定更新地址，以后不用再换链接","更新源支持网页形式的版本清单"]],
       ["v7.0 – 7.2","",["更新改镜像链：多个地址轮流查，取版本号最高的","版本面板没检查过时显示「未检查」，不再把当前版本当最新"]],
       ["v6.9","",["加密包也能正确识别版本号，不再误判「不是版本信息」"]],
       ["v6.8","",["新增玩家放置：换手持物品后调 player.buildBlock 逐块放","选区填充也拆成逐块，全程零命令"]],
@@ -407,6 +436,11 @@ var I18N = {
       ["Watermark","Floating text in the corner. Edit the content, pick static blue or truly animated rainbow."],
       ["Run JS","Drop a js file in the script folder and run it straight from the panel."],
       ["Bilingual","Switch the whole panel to English, including the notice page."],
+      ["BuilderMaster format",".bmf (v2) keeps block states and NBT: command block commands, sign text, chest contents."],
+      ["More formats","Reads mcstructure / schem / schematic / bdx / mcworld, and sniffs the header if the suffix is wrong."],
+      ["Packet import","Experimental: updates go to other players only; your own view stays clean until it finishes."],
+      ["Chat shield","Our own messages and command feedback are swallowed while importing."],
+      ["Far less lag","HUD every 500 ms, watermark hue every 350 ms, one third fewer Text objects."],
       ["Auto update","Checks on start, downloads, replaces and restarts by itself."],
       ["HUD","Coordinates, TPS and speed in the corner. Redraws only when text changes."],
       ["Free, no licence","No login, no code, no expiry. Install and use it."]
@@ -457,10 +491,18 @@ var I18N = {
       ["!bupdate","Check for updates now"],
       ["!bver","Show the current version"],
       ["!blang","Toggle Chinese / English"],
+      ["!bshield","Shield / restore chat while importing"],
+      ["!bghost","Toggle experimental packet import"],
+      ["!bformat bmf","Switch export to the BuilderMaster format"],
       ["!buidebug","Dump UI state when the panel won't respond"]
     ],
     logs:[
-      ["v7.3","current",["Fixed update URL — no more changing links","Update source accepts a web page as the version list"]],
+      ["v8.0","current",["New BuilderMaster format .bmf (v2) with block states and NBT, still reads old DBBuild files",
+        "Formats: bdx / mcworld / mcstructure / schem / schematic, header sniffing when the suffix is wrong",
+        "Packet import: updates reach other players only, with automatic fallback when the engine has no API",
+        "Chat shield: our messages and command feedback are dropped during import",
+        "Lag fixes: HUD every 500 ms, watermark hue 350 ms, 3 segments, skip unchanged colours"]],
+      ["v7.3","",["Fixed update URL — no more changing links","Update source accepts a web page as the version list"]],
       ["v7.0 – 7.2","",["Mirror chain: tries several URLs and takes the highest version","Version panel shows “not checked” instead of pretending current is latest"]],
       ["v6.9","",["Encrypted builds now report their version correctly"]],
       ["v6.8","",["Player placement: swaps the held item and calls player.buildBlock","Area fills are expanded block by block, zero commands"]],
