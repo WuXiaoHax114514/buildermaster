@@ -1,1 +1,1 @@
-{"version":"8.4","code":840,"url":"https://wuxiaohax114514.github.io/buildermaster/BuilderMaster.js","notes":"v8.4：去掉未知方块前缀回退，保留导入分档"}
+{"version":"8.5","code":850,"url":"https://wuxiaohax114514.github.io/buildermaster/BuilderMaster.js","notes":"v8.5：支持 .kbdx（内容五路自适应）"}
