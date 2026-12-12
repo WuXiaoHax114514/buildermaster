@@ -187,6 +187,214 @@
   }
   .toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
+<style id="liquid-glass">
+/* ==========================================================
+   Liquid Glass 2.0
+   桌面端：强模糊 + 折射高光 + 指针跟随光斑
+   手机端：轻模糊 + 实色兜底（省电、防掉帧）
+   ========================================================== */
+:root{
+  --g-brd: rgba(255,255,255,.16);
+  --g-brd-hi: rgba(255,255,255,.34);
+  --g-bg: linear-gradient(145deg, rgba(255,255,255,.145), rgba(255,255,255,.045) 42%, rgba(255,255,255,.085));
+  --g-blur: 22px;
+  --g-sat: 185%;
+  --g-shadow: 0 12px 36px rgba(0,0,0,.42), 0 2px 8px rgba(0,0,0,.30);
+  --g-inset: inset 0 1px 0 rgba(255,255,255,.44), inset 0 -1px 1px rgba(255,255,255,.09), inset 1px 0 0 rgba(255,255,255,.12);
+}
+
+/* 彩色光斑背景：玻璃下面得有东西可折射，不然只是灰块 */
+body::after{
+  content:"";position:fixed;inset:-12%;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(40vmax 32vmax at 14% 6%, rgba(114,168,255,.20), transparent 62%),
+    radial-gradient(36vmax 30vmax at 86% 16%, rgba(255,126,190,.17), transparent 60%),
+    radial-gradient(44vmax 34vmax at 72% 96%, rgba(112,255,208,.12), transparent 64%),
+    radial-gradient(30vmax 26vmax at 30% 82%, rgba(255,206,120,.10), transparent 60%);
+  filter: blur(6px) saturate(115%);
+  animation: lgDrift 30s ease-in-out infinite alternate;
+}
+@keyframes lgDrift{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  50%{transform:translate3d(-2%,1.5%,0) scale(1.05)}
+  100%{transform:translate3d(2%,-1.5%,0) scale(1.02)}
+}
+
+/* ---------- 玻璃基底 ---------- */
+nav,
+.card, .panel.on, .dlbox, .about-card, .upcard, .vcard,
+details, .linkbox, .note, .tab, .lang, .copy, .btn{
+  background: var(--g-bg);
+  -webkit-backdrop-filter: blur(var(--g-blur)) saturate(var(--g-sat));
+  backdrop-filter: blur(var(--g-blur)) saturate(var(--g-sat));
+  border:1px solid var(--g-brd);
+}
+nav{
+  background: rgba(12,12,16,.55);
+  border-bottom:1px solid rgba(255,255,255,.10);
+  box-shadow: 0 1px 0 rgba(255,255,255,.14), 0 10px 30px rgba(0,0,0,.38);
+}
+nav.scrolled{
+  background: rgba(10,10,14,.72);
+  box-shadow: 0 1px 0 rgba(255,255,255,.18), 0 14px 40px rgba(0,0,0,.5);
+}
+
+/* 卡片：外阴影 + 内高光，玻璃厚度感 */
+.card, .panel.on, .dlbox, .about-card, .upcard, .vcard, details, .linkbox{
+  box-shadow: var(--g-shadow), var(--g-inset);
+  overflow:hidden;
+}
+.card:hover, .vcard:hover, .panel.on:hover{
+  border-color: var(--g-brd-hi);
+  box-shadow: 0 18px 46px rgba(0,0,0,.5), var(--g-inset);
+}
+/* 折射光斑：跟着指针走 */
+.card::before, .dlbox::before, .upcard::before, .vcard::before,
+.panel.on::before, .about-card::before, details::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
+  background:radial-gradient(120% 90% at var(--mx,50%) var(--my,-20%), rgba(255,255,255,.26), rgba(255,255,255,.05) 42%, transparent 70%);
+  opacity:0;transition:opacity .3s ease;
+}
+.card:hover::before, .dlbox:hover::before, .upcard:hover::before, .vcard:hover::before,
+.panel.on:hover::before, .about-card:hover::before, details[open]::before{opacity:1}
+/* 内容压在光斑之上 */
+.card > *, .dlbox > *, .upcard > *, .vcard > *, .panel.on > *, .about-card > *, details > *{position:relative;z-index:1}
+
+/* 顶边高光条：像玻璃切面 */
+.card::after, .dlbox::after, .upcard::after, .vcard::after, .panel.on::after{
+  content:"";position:absolute;left:12%;right:12%;top:0;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);
+}
+
+/* 按钮玻璃化 */
+.btn{
+  box-shadow:0 4px 14px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.42);
+  border-color:rgba(255,255,255,.20);
+}
+.btn:hover{box-shadow:0 8px 22px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.6)}
+.btn.primary{
+  background:linear-gradient(180deg,#ffffff,#e6e6ec);color:#08080a;
+  box-shadow:0 8px 24px rgba(255,255,255,.18), inset 0 1px 0 #fff, inset 0 -2px 6px rgba(0,0,0,.10);
+}
+.btn.primary:hover{background:linear-gradient(180deg,#fff,#dcdce3)}
+.lang, .copy, .tab{box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.tab.on{
+  background:linear-gradient(180deg,#fff,#e4e4ea);color:#08080a;border-color:rgba(255,255,255,.9);
+  box-shadow:0 6px 18px rgba(255,255,255,.16), inset 0 1px 0 #fff;
+}
+.linkbox{background:linear-gradient(145deg,rgba(0,0,0,.42),rgba(255,255,255,.05));box-shadow:inset 0 1px 0 rgba(255,255,255,.22), 0 4px 14px rgba(0,0,0,.3)}
+.note{box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+details{border-radius:14px}
+details summary{position:relative;z-index:1}
+
+/* 统计块做成小玻璃片 */
+.up-stats .st{
+  padding:8px 14px;border-radius:12px;
+  background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.03));
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3);
+}
+.up-avatar{box-shadow:0 8px 26px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.35)}
+
+/* 表格玻璃化 */
+.tbl{background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--g-brd);border-radius:14px;overflow:hidden;box-shadow:var(--g-shadow), var(--g-inset)}
+.tbl th,.tbl td{border-bottom:1px solid rgba(255,255,255,.07)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tr:hover td{background:rgba(255,255,255,.05)}
+
+footer{border-top:1px solid rgba(255,255,255,.08)}
+
+/* ---------- 桌面端（鼠标 / 大屏） ---------- */
+@media (min-width:900px){
+  :root{--g-blur:26px;--g-sat:190%}
+  .wrap{max-width:1120px}
+  .card, .vcard{transition:transform .22s cubic-bezier(.2,.7,.2,1), box-shadow .22s, border-color .22s}
+  .card:hover{transform:translateY(-4px)}
+  .vcard:hover{transform:translateY(-3px) scale(1.006)}
+  header.hero{padding:86px 0 64px}
+  section{padding:64px 0}
+}
+
+/* ---------- 手机端（触屏 / 窄屏） ---------- */
+@media (max-width:760px){
+  :root{
+    --g-blur: 13px;      /* 手机上大模糊很吃 GPU，减半 */
+    --g-sat: 150%;
+    --g-shadow: 0 8px 22px rgba(0,0,0,.42);
+  }
+  body::after{filter:blur(16px) saturate(105%);animation:none;opacity:.85}
+  .wrap{padding:0 15px}
+  nav .wrap{height:auto;flex-wrap:wrap;gap:8px;padding-block:9px 0}
+  nav .brand{order:1;font-size:15px}
+  nav .right{order:2;margin-left:auto}
+  nav .links{order:3;flex-basis:100%;width:100%;gap:18px;padding:5px 2px 9px}
+  nav .brand{font-size:15px}
+  header.hero{padding:44px 0 34px}
+  h1{font-size:clamp(34px,10vw,46px);letter-spacing:-.6px}
+  .lead{font-size:14px;margin-bottom:24px}
+  .cta{gap:10px}
+  .cta .btn, .up-acts .btn{width:100%;justify-content:center;padding:13px 18px}
+  section{padding:38px 0}
+  h2{font-size:20px}
+  .sub{margin-bottom:20px}
+  .grid{gap:11px}
+  .g3,.g2{grid-template-columns:1fr}
+  .card{padding:16px;border-radius:16px}
+  .card .ico{font-size:18px;margin-bottom:8px}
+  .card:hover{transform:none}
+  .tabs{gap:7px}
+  .tab{padding:7px 14px;font-size:13px}
+  .panel.on{padding:16px;border-radius:16px}
+  ol.steps li{padding-left:38px;font-size:13.5px}
+  ol.steps li::before{width:23px;height:23px;font-size:11.5px}
+  .dlbox{padding:16px;border-radius:16px}
+  .dlrow{gap:10px}
+  .linkbox{padding:9px 10px;font-size:11.5px}
+  .copy{padding:5px 9px;font-size:11.5px}
+  .tbl{font-size:12.5px;border-radius:12px}
+  .tbl th,.tbl td{padding:9px 9px}
+  .tbl th{font-size:10.5px;letter-spacing:.3px}
+  .log{padding-left:16px;margin-left:2px}
+  .log .item::before{left:-22px;width:8px;height:8px}
+  details{padding:13px 14px}
+  .upcard{padding:16px;border-radius:16px}
+  .up-head{gap:12px;flex-direction:column;align-items:flex-start}
+  .up-avatar{width:74px;height:74px}
+  .up-name{font-size:17px;gap:8px}
+  .up-stats{gap:10px;flex-wrap:wrap}
+  .up-stats .st{flex:1;min-width:88px;padding:8px 10px}
+  .up-stats b{font-size:17px}
+  .vgrid{grid-template-columns:1fr;gap:10px}
+  .vcard{padding:13px;border-radius:14px}
+  .about-card{padding:2px 14px;border-radius:16px}
+  .about-row{flex-wrap:wrap;gap:8px;padding:12px 0}
+  .about-row .k{min-width:70px}
+  .author{width:100%;justify-content:flex-start}
+  footer{padding:26px 0 38px;font-size:12px}
+  /* 手机端关掉指针光斑（没有指针） */
+  .card::before,.dlbox::before,.upcard::before,.vcard::before,.panel.on::before,.about-card::before{display:none}
+}
+@media (max-width:400px){
+  .wrap{padding:0 12px}
+  .up-name .uid{font-size:11px}
+  .up-stats .st{min-width:0}
+}
+
+/* 降低动效偏好 */
+@media (prefers-reduced-motion:reduce){
+  body::after{animation:none}
+  h1{animation:none}
+  .card:hover,.vcard:hover,.btn:hover{transform:none}
+}
+/* 不支持毛玻璃的老内核：给实色兜底 */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))){
+  nav{background:#101014}
+  .card,.panel.on,.dlbox,.about-card,.upcard,.vcard,details,.linkbox,.tab{
+    background:rgba(24,24,30,.92);
+  }
+}
+</style>
+
 </head>
 <body>
 
@@ -746,6 +954,28 @@ $("langBtn").addEventListener("click", function(){
 });
 
 render();
+</script>
+<script>
+/* ============ 液态玻璃：导航滚动状态 + 指针折射光斑 ============ */
+(function(){
+  var nav = document.querySelector("nav");
+  function onScroll(){ if(nav) nav.classList.toggle("scrolled", window.scrollY > 12); }
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  var desk = window.matchMedia("(hover:hover) and (min-width:900px)");
+  if (desk.matches && window.PointerEvent) {
+    var sel = ".card,.dlbox,.upcard,.vcard,.panel.on,.about-card,details";
+    document.addEventListener("pointermove", function(e){
+      var el = e.target.closest ? e.target.closest(sel) : null;
+      if (!el) return;
+      var r = el.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      el.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
+      el.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
+    }, { passive: true });
+  }
+})();
 </script>
 </body>
 </html>
