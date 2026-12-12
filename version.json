@@ -1,5 +1,1 @@
-{
-  "version": "8.0",
-  "notes": "BuilderMaster v8.0：bmf 格式 + 发包导入 + 屏蔽聊天栏 + 卡顿优化",
-  "url": "https://wuxiaohax114514.github.io/buildermaster/BuilderMaster.js"
-}
+{"version": "8.1", "code": 810, "url": "https://wuxiaohax114514.github.io/buildermaster/BuilderMaster.js", "notes": "v8.1：导入时重力方块/花/作物排到最后；本版本没有的方块自动按前半截替换（store_bsjef → store）"}
