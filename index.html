@@ -411,7 +411,7 @@ footer{border-top:1px solid rgba(255,255,255,.08)}
       <a href="#about" data-i18n="nav_about">关于</a>
     </div>
     <div class="right">
-      <span class="ver">v8.3</span>
+      <span class="ver">v8.4</span>
       <button class="lang" id="langBtn">EN</button>
     </div>
   </div>
@@ -453,7 +453,7 @@ footer{border-top:1px solid rgba(255,255,255,.08)}
     <div class="dlbox">
       <div class="dlrow">
         <strong>BuilderMaster.js</strong>
-        <span class="pill">v8.3</span>
+        <span class="pill">v8.4</span>
         <span style="color:var(--dim);font-size:12.5px" data-i18n="dl_meta">加密发布 · 约 620 KB</span>
       </div>
       <button class="btn primary" id="downloadBtn2" data-i18n="btn_download2">下载 BuilderMaster.js</button>
@@ -542,7 +542,7 @@ footer{border-top:1px solid rgba(255,255,255,.08)}
     <div class="vgrid" id="vGrid"></div>
 
     <div class="about-card" style="margin-top:22px">
-      <div class="about-row"><span class="k" data-i18n="about_ver">当前版本</span><span class="v" id="aboutVer">v8.3</span></div>
+      <div class="about-row"><span class="k" data-i18n="about_ver">当前版本</span><span class="v" id="aboutVer">v8.4</span></div>
       <div class="about-row"><span class="k" data-i18n="about_free">授权</span><span class="v" data-i18n="about_free_v">免费发布，永久免费，禁止倒卖</span></div>
       <div class="about-row"><span class="k" data-i18n="about_mail">反馈</span><span class="v" data-i18n="about_fb_v">B 站私信 / 视频评论区</span></div>
     </div>
@@ -607,7 +607,7 @@ var I18N = {
       { tab:"① 安装", title:"装脚本", steps:[
         ["找到目录","用文件管理器进到存档目录的资源包，路径是 <code>resources/script/</code>，没有这个文件夹就自己建一个。"],
         ["放进去","把下载的 BuilderMaster.js 直接拖进 script 文件夹，名字别改。"],
-        ["重进世界","退出存档再进去，聊天栏会打出 BuilderMaster v8.3 已加载。"],
+        ["重进世界","退出存档再进去，聊天栏会打出 BuilderMaster v8.4 已加载。"],
         ["打开面板","输入 <code>!b</code>，或者点左边的脚本菜单 → 建筑。"],
       ], note:"script 目录里只能有一份 BuilderMaster，旧版本要删掉，否则两个脚本会互相抢事件，表现为点不动、刷屏。"},
       { tab:"② 选区", title:"框出一块地方", steps:[
@@ -655,7 +655,10 @@ var I18N = {
       ["!buidebug","面板点不动时用来排查"]
     ],
     logs:[
-      ["v8.3","当前版本",["三重加固：先压体积，再过一遍工业级混淆（字符串全部塞进加密数组、控制流打平、名称十六进制化），最后再套一层自有编码",
+      ["v8.4","当前版本",["去掉「未知方块自动取前半截」：本版本没有的方块不再改名，原样尝试放置，放不上就是放不上",
+        "保留导入分档：重力方块、花、作物仍然排到最后一批",
+        "顺手删掉导入时探测方块是否存在的那一步，准备阶段更快，头顶也不会闪方块"]],
+      ["v8.3","",["三重加固：先压体积，再过一遍工业级混淆（字符串全部塞进加密数组、控制流打平、名称十六进制化），最后再套一层自有编码",
         "带自我保护：把文件格式化、缩进、加注释后，脚本会自己失效不干活",
         "解码改成批量转换，开世界多花 0.4 秒左右，导入过程不变慢"]],
       ["v8.2","",["脚本加固：源码压到三分之一再上四层随机编码，每层字母表、密钥、分片、解码写法全都不一样，每次打包成品都不同",
@@ -663,8 +666,7 @@ var I18N = {
         "功能、版本号、指令全部不变，只是更难被扒"]],
       ["v8.1","",["导入顺序分档：重力方块（沙/砂砾/混凝土粉末/铁砧/脚手架）、花、小麦等作物统一排到最后一波放，前面的方块先铺好再落",
         "沙子不会先掉下来被埋掉，花和作物不会因为下面还是空的而消失",
-        "本版本没有的方块自动按前半截替换：store_bsjef → store，探测不到时保持原样不乱改",
-        "导入开始会提示「已调整顺序」和「N 种方块已替换」，结束后一次性汇总"]],
+        "导入开始会提示「已调整顺序」，结束后一次性汇总"]],
       ["v8.0","",["新格式：BuilderMaster 格式 .bmf（v2），带方块状态与 NBT，兼容读旧 DBBuild",
         "格式覆盖 bdx / mcworld / mcstructure / schem / schematic，后缀不对按文件头认",
         "新增发包导入：只发给别人，自己视角先不落地（引擎没有接口会自动降级）",
@@ -733,7 +735,7 @@ var I18N = {
       { tab:"① Install", title:"Install the script", steps:[
         ["Find the folder","Open your world folder and go to <code>resources/script/</code>. Create it if missing."],
         ["Drop it in","Copy BuilderMaster.js into that folder. Keep the file name."],
-        ["Reload the world","Leave and re-enter the world; chat prints BuilderMaster v8.3 loaded."],
+        ["Reload the world","Leave and re-enter the world; chat prints BuilderMaster v8.4 loaded."],
         ["Open the panel","Type <code>!b</code>, or use the in-game script menu."]
       ], note:"Keep exactly one copy of BuilderMaster in script/. Old versions fight over events, which shows up as taps doing nothing."},
       { tab:"② Select", title:"Select an area", steps:[
@@ -781,7 +783,10 @@ var I18N = {
       ["!buidebug","Dump UI state when the panel won't respond"]
     ],
     logs:[
-      ["v8.3","current",["Triple hardening: minified, then run through an industrial obfuscator (encrypted string array, flattened control flow, hex names), then wrapped in a custom layer",
+      ["v8.4","current",["Removed the id-prefix fallback: unknown ids are no longer rewritten, they are simply placed as-is",
+        "Tiered import stays: gravity blocks, flowers and crops are still queued last",
+        "The existence probe is gone too, so the prep stage is faster and nothing flashes above your head"]],
+      ["v8.3","",["Triple hardening: minified, then run through an industrial obfuscator (encrypted string array, flattened control flow, hex names), then wrapped in a custom layer",
         "Self-defending: beautify, reindent or patch the file and the script stops working",
         "Bulk decoding keeps the extra startup cost around 0.4 s; import speed is unchanged"]],
       ["v8.2","",["Hardened build: source minified to a third, then four randomized encoding layers — alphabet, keys, shard count and decoder shape all differ per layer, and every build is unique",
@@ -789,8 +794,7 @@ var I18N = {
         "No behaviour change — same features, same commands"]],
       ["v8.1","",["Import runs in tiers: gravity blocks (sand, gravel, concrete powder, anvils, scaffolding), flowers and crops are queued last, so everything else is in place first",
         "Sand no longer falls before the blocks under it are placed; flowers and crops stop vanishing",
-        "Ids this version doesn't have are trimmed to their prefix: store_bsjef → store, and left untouched when the probe fails",
-        "The import reports the re-ordering and any replaced ids up front, then a one-line summary at the end"]],
+        "The import reports the re-ordering up front, then a one-line summary at the end"]],
       ["v8.0","",["New BuilderMaster format .bmf (v2) with block states and NBT, still reads old DBBuild files",
         "Formats: bdx / mcworld / mcstructure / schem / schematic, header sniffing when the suffix is wrong",
         "Packet import: updates reach other players only, with automatic fallback when the engine has no API",
