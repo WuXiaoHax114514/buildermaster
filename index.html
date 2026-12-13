@@ -412,7 +412,7 @@ footer{border-top:1px solid rgba(255,255,255,.08)}
       <a href="#about" data-i18n="nav_about">关于</a>
     </div>
     <div class="right">
-      <span class="ver">v8.8</span>
+      <span class="ver">v8.9</span>
       <button class="lang" id="langBtn">EN</button>
     </div>
   </div>
@@ -454,7 +454,7 @@ footer{border-top:1px solid rgba(255,255,255,.08)}
     <div class="dlbox">
       <div class="dlrow">
         <strong>BuilderMaster.js</strong>
-        <span class="pill">v8.8</span>
+        <span class="pill">v8.9</span>
         <span style="color:var(--dim);font-size:12.5px" data-i18n="dl_meta">加密发布 · 约 620 KB</span>
       </div>
       <button class="btn primary" id="downloadBtn2" data-i18n="btn_download2">下载 BuilderMaster.js</button>
@@ -658,7 +658,11 @@ var I18N = {
       ["!buidebug","面板点不动时用来排查"]
     ],
     logs:[
-      ["v8.8","当前版本",["修好「菜单创建失败：menu.load 返回 false」：面板现在会依次尝试三种写法（完整 / 摊平 / 最简），哪种能 load 成功就记住哪种，下次直接用它",
+      ["v8.9","当前版本",["这次是真机上的根因：这个客户端能用的是全局 loadMenu / showMenu / removeMenu / regFun，不是 require(“menu”)；之前一直走模块，所以 load 永远返回 false",
+        "改成全局接口优先，模块留作兜底；菜单创建统一丢到游戏线程里执行（在聊天事件里直接建，部分版本会被拒）",
+        "全局接口不返回结果，改成「建完再 show 一次」来判断成败，失败才继续换写法",
+        "!buidebug 会显示当前走的是全局接口还是模块，以及 loadMenu / showMenu / removeMenu / regFun / thread 到底有没有"]],
+      ["v8.8","",["修好「菜单创建失败：menu.load 返回 false」：面板现在会依次尝试三种写法（完整 / 摊平 / 最简），哪种能 load 成功就记住哪种，下次直接用它",
         "菜单数据超过 6KB 时自动先摊平，长菜单在小屏机上不再被判无效",
         "菜单 ID 被占用时自动换一个 ID 重建，「一打开就失败」的情况少一大截",
         "面板实在打不开会自动切到备用面板（聊天表单），不再只有一句报错",
@@ -804,7 +808,11 @@ var I18N = {
       ["!buidebug","Dump UI state when the panel won't respond"]
     ],
     logs:[
-      ["v8.8","current",["Fixed “menu creation failed: menu.load returned false”: the panel now tries three payload shapes (full / flattened / minimal) and remembers which one loads",
+      ["v8.9","current",["Real root cause on the client: the menu API here is the global loadMenu / showMenu / removeMenu / regFun, not require(“menu”) — going through the module is why load always returned false",
+        "Global API is preferred now, module kept as fallback; menu creation is dispatched to the game thread (building it inside a chat event gets rejected on some builds)",
+        "The global API returns nothing, so success is judged by showing the menu afterwards and moving on to the next payload shape if that fails",
+        "!buidebug now reports whether the global API or the module is in use, plus which of loadMenu / showMenu / removeMenu / regFun / thread exist"]],
+      ["v8.8","",["Fixed “menu creation failed: menu.load returned false”: the panel now tries three payload shapes (full / flattened / minimal) and remembers which one loads",
         "Payloads over 6 KB are flattened first, so long menus are no longer rejected on small screens",
         "If the menu id is already taken, a second id is used automatically",
         "If the panel still cannot open, it falls back to the chat form UI instead of a single error line",
