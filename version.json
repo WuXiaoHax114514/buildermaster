@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0Peo",
-  "code": 1000,
+  "version": "1.01Alpha-001",
+  "code": 101,
   "file": "BuilderMaster.js",
-  "notes": "重置版：云账户 / 等级 / 称号 / 公共频道 .i，更新改为强制"
+  "notes": "1.01Alpha-001：接入自建后端（登录/封禁/称号/在线统计），更新仍强制"
 }
