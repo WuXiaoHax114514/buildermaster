@@ -412,7 +412,7 @@ footer{border-top:1px solid rgba(255,255,255,.08)}
       <a href="#about" data-i18n="nav_about">关于</a>
     </div>
     <div class="right">
-      <span class="ver">v8.9</span>
+      <span class="ver">v1.0.0Peo</span>
       <button class="lang" id="langBtn">EN</button>
     </div>
   </div>
@@ -454,7 +454,7 @@ footer{border-top:1px solid rgba(255,255,255,.08)}
     <div class="dlbox">
       <div class="dlrow">
         <strong>BuilderMaster.js</strong>
-        <span class="pill">v8.9</span>
+        <span class="pill">v1.0.0Peo</span>
         <span style="color:var(--dim);font-size:12.5px" data-i18n="dl_meta">加密发布 · 约 620 KB</span>
       </div>
       <button class="btn primary" id="downloadBtn2" data-i18n="btn_download2">下载 BuilderMaster.js</button>
@@ -658,7 +658,14 @@ var I18N = {
       ["!buidebug","面板点不动时用来排查"]
     ],
     logs:[
-      ["v8.9","当前版本",["这次是真机上的根因：这个客户端能用的是全局 loadMenu / showMenu / removeMenu / regFun，不是 require(“menu”)；之前一直走模块，所以 load 永远返回 false",
+      ["v1.0.0Peo","当前版本",["版本号重置为 1.0.0Peo，这是「重置版」：账户、公共频道、等级称号三套系统一次上齐",
+        "新增云账户：面板里「云账户」页登录/注册，账号表放在仓库 users.json，客户端只读，后台面板带 token 写",
+        "新增等级：注册当天算 Lv.1，之后每登录一天自动 +1；等级在公共频道里跟着发言一起显示",
+        "新增称号：只能由后台设置，有称号的账号永久不会被自动冻结/封禁",
+        "新增公共频道：聊天栏直接发「.i 想说的话」，所有用这个脚本的人都能在聊天栏看到",
+        "更新功能只保留强制更新：面板里的检查更新/自动更新/更新源全部删掉，版本不符自动替换重启",
+        "后台面板 admin.html：查看全部注册用户、删除、封禁/解封、冻结/解冻、设称号，7 天未登录自动冻结、10 天未登录自动删除"]],
+      ["v8.9","",["这次是真机上的根因：这个客户端能用的是全局 loadMenu / showMenu / removeMenu / regFun，不是 require(“menu”)；之前一直走模块，所以 load 永远返回 false",
         "改成全局接口优先，模块留作兜底；菜单创建统一丢到游戏线程里执行（在聊天事件里直接建，部分版本会被拒）",
         "全局接口不返回结果，改成「建完再 show 一次」来判断成败，失败才继续换写法",
         "!buidebug 会显示当前走的是全局接口还是模块，以及 loadMenu / showMenu / removeMenu / regFun / thread 到底有没有"]],
@@ -808,7 +815,14 @@ var I18N = {
       ["!buidebug","Dump UI state when the panel won't respond"]
     ],
     logs:[
-      ["v8.9","current",["Real root cause on the client: the menu API here is the global loadMenu / showMenu / removeMenu / regFun, not require(“menu”) — going through the module is why load always returned false",
+      ["v1.0.0Peo","current",["Version reset to 1.0.0Peo — the reboot release: accounts, public channel and level/title systems all land together",
+        "Cloud accounts: sign in / register from the panel; the account table lives in users.json on the repo and is read-only for clients, while the admin page writes it with a token",
+        "Levels: Lv.1 on the day you register, +1 for every day you log in; the level travels with your messages in the public channel",
+        "Titles: admin-assigned only, and a titled account is permanently exempt from auto-freeze and bans",
+        "Public channel: type .i your message in chat and every BuilderMaster user sees it",
+        "Update is now force-only: the check / auto-update / update-source rows are gone, and a version mismatch replaces and restarts automatically",
+        "Admin page admin.html: list all registered users, delete, ban/unban, freeze/unfreeze, set titles; auto-freeze after 7 days idle and auto-delete after 10"]],
+      ["v8.9","",["Real root cause on the client: the menu API here is the global loadMenu / showMenu / removeMenu / regFun, not require(“menu”) — going through the module is why load always returned false",
         "Global API is preferred now, module kept as fallback; menu creation is dispatched to the game thread (building it inside a chat event gets rejected on some builds)",
         "The global API returns nothing, so success is judged by showing the menu afterwards and moving on to the next payload shape if that fails",
         "!buidebug now reports whether the global API or the module is in use, plus which of loadMenu / showMenu / removeMenu / regFun / thread exist"]],
