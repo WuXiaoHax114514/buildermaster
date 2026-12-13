@@ -1,6 +1,6 @@
 {
-  "version": "1.0.1-12",
-  "code": 112,
+  "version": "1.0.1-13",
+  "code": 113,
   "file": "BuilderMaster.js",
-  "notes": "1.0.1-12：新隧道地址 + rentry 账号表镜像"
+  "notes": "1.0.1-13：修 mcstructure 调色板、mcworld/bdx 兜底、后端地址校验"
 }
