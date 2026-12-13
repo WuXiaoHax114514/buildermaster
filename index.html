@@ -412,7 +412,7 @@ footer{border-top:1px solid rgba(255,255,255,.08)}
       <a href="#about" data-i18n="nav_about">关于</a>
     </div>
     <div class="right">
-      <span class="ver">v1.01Alpha-001</span>
+      <span class="ver">v1.0.1-10</span>
       <button class="lang" id="langBtn">EN</button>
     </div>
   </div>
@@ -454,7 +454,7 @@ footer{border-top:1px solid rgba(255,255,255,.08)}
     <div class="dlbox">
       <div class="dlrow">
         <strong>BuilderMaster.js</strong>
-        <span class="pill">v1.01Alpha-001</span>
+        <span class="pill">v1.0.1-10</span>
         <span style="color:var(--dim);font-size:12.5px" data-i18n="dl_meta">加密发布 · 约 620 KB</span>
       </div>
       <button class="btn primary" id="downloadBtn2" data-i18n="btn_download2">下载 BuilderMaster.js</button>
@@ -658,7 +658,13 @@ var I18N = {
       ["!buidebug","面板点不动时用来排查"]
     ],
     logs:[
-      ["v1.01Alpha-001","当前版本",["版本号 1.01Alpha-001：账户系统正式接自建后端（server/server.js），登录、封禁、冻结、称号、在线人数全部由服务器判定",
+      ["v1.0.1-10","当前版本",["版本号 1.0.1-10：账号表会随脚本一起下发，断网也能看等级、称号、封禁状态",
+        "打包时把服务器当时的账号表（等级/称号/注册时间）直接内嵌进脚本，这是「离线账号表」",
+        "排优先级：自建后端 → 仓库 users.json → 脚本内置快照 → 上次同步的本地缓存，哪个能用用哪个",
+        "服务器关掉/退出时会自动把账号表写回仓库的 users.json，下一次打包又会带进脚本里",
+        "后端连不上时的登录走离线校验：封禁和冻结照样拦，密码不对照样拒",
+        "离线状态下注册会先记在本机，联网后自动补注册到服务器"]],
+      ["v1.01Alpha-001","",["版本号 1.01Alpha-001：账户系统正式接自建后端（server/server.js），登录、封禁、冻结、称号、在线人数全部由服务器判定",
         "客户端只会 https.get，所以后端所有接口都支持 GET 查询参数；后端零依赖 Node，放在仓库 server/ 目录",
         "面板「云账户」里新增「设置后端地址」：填 https://你的域名 就连上，留空退回只读 users.json 模式",
         "登录后会每 10 分钟心跳一次，服务器按心跳算 7 天自动冻结、10 天自动删除，有称号的跳过",
@@ -820,7 +826,13 @@ var I18N = {
       ["!buidebug","Dump UI state when the panel won't respond"]
     ],
     logs:[
-      ["v1.01Alpha-001","current",["1.01Alpha-001: accounts now talk to a real backend (server/server.js) — login, bans, freezes, titles and online count are all decided server-side",
+      ["v1.0.1-10","current",["1.0.1-10: the account table now ships inside the script, so levels, titles and bans still work offline",
+        "The build embeds the server's account table (level, title, created) directly into the script as an offline table",
+        "Lookup order: backend → users.json in the repo → built-in snapshot → last local cache",
+        "When the server shuts down it writes the account table back to users.json in the repo, and the next build bakes it in again",
+        "Signing in without the backend falls back to offline checks: bans and freezes still block, wrong passwords still fail",
+        "Registering while offline is queued locally and pushed to the server once it is reachable"]],
+      ["v1.01Alpha-001","",["1.01Alpha-001: accounts now talk to a real backend (server/server.js) — login, bans, freezes, titles and online count are all decided server-side",
         "The client only has https.get, so every backend route accepts GET query params; the backend is dependency-free Node and lives in server/",
         "New row in the account page: Set backend URL. Fill in https://your-host and it connects; leave it empty to fall back to the read-only users.json mode",
         "After signing in the client pings every 10 minutes, and the server uses that to auto-freeze at 7 days idle and auto-delete at 10 (titled accounts are skipped)",
