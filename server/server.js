@@ -140,7 +140,7 @@ async function pushRentry() {
   const snap = {};
   for (const n of Object.keys(db.users)) {
     const u = db.users[n];
-    snap[n] = { level: core.levelOf(u), title: u.title || '', created: u.created || 0 };
+    snap[n] = { level: core.levelOf(u), title: u.title || '', created: u.created || 0, banned: !!u.banned, frozen: !!u.frozen };
   }
   const ua = 'Mozilla/5.0 (BuilderMaster backend)';
   try {
@@ -174,7 +174,7 @@ async function publishSnapshot() {
   const snap = {};
   for (const n of Object.keys(db.users)) {
     const u = db.users[n];
-    snap[n] = { level: core.levelOf(u), title: u.title || '', created: u.created || 0 };
+    snap[n] = { level: core.levelOf(u), title: u.title || '', created: u.created || 0, banned: !!u.banned, frozen: !!u.frozen };
   }
   const url = 'https://api.github.com/repos/' + GH_REPO + '/contents/users.json';
   try {
