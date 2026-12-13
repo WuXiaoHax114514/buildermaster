@@ -1,1 +1,12 @@
-{"users":{}}
+{
+  "users": {
+    "vercel_test": {
+      "pass": "a5deb6a28b7868e2330dcc9c60a04af7",
+      "created": 1797165347076,
+      "lastSeen": 1797165347076,
+      "title": "",
+      "banned": false,
+      "frozen": false
+    }
+  }
+}
