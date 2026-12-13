@@ -132,6 +132,42 @@ const server = http.createServer((req, res) => {
   run();
 });
 
+/* ---------- 退出时把账号表写回仓库 users.json（客户端离线就用这份） ---------- */
+async function publishSnapshot() {
+  if (!GH_TOKEN || !GH_REPO) return;
+  const snap = {};
+  for (const n of Object.keys(db.users)) {
+    const u = db.users[n];
+    snap[n] = { level: core.levelOf(u), title: u.title || '', created: u.created || 0 };
+  }
+  const url = 'https://api.github.com/repos/' + GH_REPO + '/contents/users.json';
+  try {
+    let sha = '';
+    const g = await fetch(url + '?ref=' + GH_BRANCH, { headers: ghHeaders() });
+    if (g.ok) { const j = await g.json(); sha = j.sha || ''; }
+    const body = {
+      message: 'snapshot: ' + new Date().toISOString(),
+      content: Buffer.from(JSON.stringify(snap, null, 2)).toString('base64'),
+      branch: GH_BRANCH
+    };
+    if (sha) body.sha = sha;
+    const r = await fetch(url, { method: 'PUT', headers: ghHeaders(), body: JSON.stringify(body) });
+    console.log(r.ok ? '账号表快照已写回 users.json（' + Object.keys(snap).length + ' 个账号）' : '快照写回失败 ' + r.status);
+  } catch (e) { console.log('snapshot fail', e.message); }
+}
+
+let closing = false;
+async function shutdown(sig) {
+  if (closing) return;
+  closing = true;
+  console.log('收到 ' + sig + '，保存数据并导出快照…');
+  try { fs.writeFileSync(DB_FILE, JSON.stringify(db, null, 2)); } catch (e) {}
+  await publishSnapshot();
+  process.exit(0);
+}
+process.on('SIGINT', () => shutdown('SIGINT'));
+process.on('SIGTERM', () => shutdown('SIGTERM'));
+
 server.listen(PORT, async () => {
   console.log('BuilderMaster backend listening on :' + PORT);
   console.log('ADMIN_KEY = ' + ADMIN_KEY);
