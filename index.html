@@ -412,7 +412,7 @@ footer{border-top:1px solid rgba(255,255,255,.08)}
       <a href="#about" data-i18n="nav_about">关于</a>
     </div>
     <div class="right">
-      <span class="ver">v1.0.0Peo</span>
+      <span class="ver">v1.01Alpha-001</span>
       <button class="lang" id="langBtn">EN</button>
     </div>
   </div>
@@ -454,7 +454,7 @@ footer{border-top:1px solid rgba(255,255,255,.08)}
     <div class="dlbox">
       <div class="dlrow">
         <strong>BuilderMaster.js</strong>
-        <span class="pill">v1.0.0Peo</span>
+        <span class="pill">v1.01Alpha-001</span>
         <span style="color:var(--dim);font-size:12.5px" data-i18n="dl_meta">加密发布 · 约 620 KB</span>
       </div>
       <button class="btn primary" id="downloadBtn2" data-i18n="btn_download2">下载 BuilderMaster.js</button>
@@ -658,7 +658,12 @@ var I18N = {
       ["!buidebug","面板点不动时用来排查"]
     ],
     logs:[
-      ["v1.0.0Peo","当前版本",["版本号重置为 1.0.0Peo，这是「重置版」：账户、公共频道、等级称号三套系统一次上齐",
+      ["v1.01Alpha-001","当前版本",["版本号 1.01Alpha-001：账户系统正式接自建后端（server/server.js），登录、封禁、冻结、称号、在线人数全部由服务器判定",
+        "客户端只会 https.get，所以后端所有接口都支持 GET 查询参数；后端零依赖 Node，放在仓库 server/ 目录",
+        "面板「云账户」里新增「设置后端地址」：填 https://你的域名 就连上，留空退回只读 users.json 模式",
+        "登录后会每 10 分钟心跳一次，服务器按心跳算 7 天自动冻结、10 天自动删除，有称号的跳过",
+        "官网更新日志同步；后台管理页 admin.html 改成连服务器（地址 + ADMIN_KEY），不再需要手填 GitHub token"]],
+      ["v1.0.0Peo","",["版本号重置为 1.0.0Peo，这是「重置版」：账户、公共频道、等级称号三套系统一次上齐",
         "新增云账户：面板里「云账户」页登录/注册，账号表放在仓库 users.json，客户端只读，后台面板带 token 写",
         "新增等级：注册当天算 Lv.1，之后每登录一天自动 +1；等级在公共频道里跟着发言一起显示",
         "新增称号：只能由后台设置，有称号的账号永久不会被自动冻结/封禁",
@@ -815,7 +820,12 @@ var I18N = {
       ["!buidebug","Dump UI state when the panel won't respond"]
     ],
     logs:[
-      ["v1.0.0Peo","current",["Version reset to 1.0.0Peo — the reboot release: accounts, public channel and level/title systems all land together",
+      ["v1.01Alpha-001","current",["1.01Alpha-001: accounts now talk to a real backend (server/server.js) — login, bans, freezes, titles and online count are all decided server-side",
+        "The client only has https.get, so every backend route accepts GET query params; the backend is dependency-free Node and lives in server/",
+        "New row in the account page: Set backend URL. Fill in https://your-host and it connects; leave it empty to fall back to the read-only users.json mode",
+        "After signing in the client pings every 10 minutes, and the server uses that to auto-freeze at 7 days idle and auto-delete at 10 (titled accounts are skipped)",
+        "The admin page now connects to the server with address + ADMIN_KEY instead of a GitHub token"]],
+      ["v1.0.0Peo","",["Version reset to 1.0.0Peo — the reboot release: accounts, public channel and level/title systems all land together",
         "Cloud accounts: sign in / register from the panel; the account table lives in users.json on the repo and is read-only for clients, while the admin page writes it with a token",
         "Levels: Lv.1 on the day you register, +1 for every day you log in; the level travels with your messages in the public channel",
         "Titles: admin-assigned only, and a titled account is permanently exempt from auto-freeze and bans",
