@@ -393,6 +393,7 @@ footer{border-top:1px solid rgba(255,255,255,.08)}
     background:rgba(24,24,30,.92);
   }
 }
+
 </style>
 
 </head>
@@ -411,7 +412,7 @@ footer{border-top:1px solid rgba(255,255,255,.08)}
       <a href="#about" data-i18n="nav_about">关于</a>
     </div>
     <div class="right">
-      <span class="ver">v8.7</span>
+      <span class="ver">v8.8</span>
       <button class="lang" id="langBtn">EN</button>
     </div>
   </div>
@@ -453,11 +454,12 @@ footer{border-top:1px solid rgba(255,255,255,.08)}
     <div class="dlbox">
       <div class="dlrow">
         <strong>BuilderMaster.js</strong>
-        <span class="pill">v8.7</span>
+        <span class="pill">v8.8</span>
         <span style="color:var(--dim);font-size:12.5px" data-i18n="dl_meta">加密发布 · 约 620 KB</span>
       </div>
       <button class="btn primary" id="downloadBtn2" data-i18n="btn_download2">下载 BuilderMaster.js</button>
       <p class="hint" data-i18n="dl_hint">点上面按钮直接存成文件；手机端如果没反应，长按下面地址另存为。</p>
+      <p class="hint" data-dlstate id="dlState" style="color:var(--dim)">正在后台准备…</p>
       <div class="linkbox" style="margin-top:14px">
         <code>https://wuxiaohax114514.github.io/buildermaster/BuilderMaster.js</code>
         <button class="copy" data-copy="https://wuxiaohax114514.github.io/buildermaster/BuilderMaster.js" data-i18n="copy">复制</button>
@@ -571,6 +573,7 @@ var I18N = {
     lead:"导入、导出、选区、生成器、水印，全套面板操作，不用记指令。免费发布，永久免费。",
     btn_download:"直接下载 JS", btn_download2:"下载 BuilderMaster.js", btn_tutorial:"看教程",
     copy:"复制", copied:"已复制", downloading:"正在下载…", dl_fail:"下载失败，请长按地址另存为",
+    dl_pref:"正在后台预取安装包…", dl_ready:"已就绪，点下载立即保存", dl_slow:"预取失败，点下载会走直链",
     feat_h:"能干什么", feat_s:"全部功能都在游戏内的黑色面板里，点就行，不用敲命令。",
     tut_h:"教程", tut_s:"六节，从装脚本到导出成品。",
     dl_h:"下载与更新", dl_s:"脚本放 resources/script/ 目录，进游戏输入 !b 打开面板。",
@@ -655,7 +658,12 @@ var I18N = {
       ["!buidebug","面板点不动时用来排查"]
     ],
     logs:[
-      ["v8.7","当前版本",["修好「除了 json 什么都导入不了」：schem 的方块数据是带符号字节，旧解码把负数当成了继续读的标志，直接把整张图的索引读歪——这是绝大多数旧格式导入失败的真正原因",
+      ["v8.8","当前版本",["修好「菜单创建失败：menu.load 返回 false」：面板现在会依次尝试三种写法（完整 / 摊平 / 最简），哪种能 load 成功就记住哪种，下次直接用它",
+        "菜单数据超过 6KB 时自动先摊平，长菜单在小屏机上不再被判无效",
+        "菜单 ID 被占用时自动换一个 ID 重建，「一打开就失败」的情况少一大截",
+        "面板实在打不开会自动切到备用面板（聊天表单），不再只有一句报错",
+        "!buidebug 现在会报出兼容档位、菜单数据大小，并列出同目录里可能抢菜单的其他脚本"]],
+      ["v8.7","",["修好「除了 json 什么都导入不了」：schem 的方块数据是带符号字节，旧解码把负数当成了继续读的标志，直接把整张图的索引读歪——这是绝大多数旧格式导入失败的真正原因",
         "修 mcstructure：方块索引如果是单层写法、或者尺寸/调色板换了摆法，以前直接崩「map is not a function」，现在三种写法都认",
         "修 litematic：64 位打包数据超出双精度范围后会被算错，现在按高低 32 位分开解，长条区域不再整块丢",
         "新增 后缀和内容对不上时自动换解析器重试：改过后缀、工具瞎标的文件也能进，成功会提示一句",
@@ -710,6 +718,7 @@ var I18N = {
     lead:"Import, export, selection, generators and watermark — all in one panel. No commands to memorise. Free, forever.",
     btn_download:"Download JS", btn_download2:"Download BuilderMaster.js", btn_tutorial:"Read tutorial",
     copy:"Copy", copied:"Copied", downloading:"Downloading…", dl_fail:"Download failed, long-press the URL instead",
+    dl_pref:"Preloading the script in background…", dl_ready:"Cached, download starts instantly", dl_slow:"Preload failed, the button will use the direct link",
     feat_h:"What it does", feat_s:"Everything lives in the in-game dark panel. Tap, don't type.",
     tut_h:"Tutorial", tut_s:"Six short chapters, from install to export.",
     dl_h:"Download & update", dl_s:"Drop the script into resources/script/, then type !b in chat.",
@@ -795,6 +804,11 @@ var I18N = {
       ["!buidebug","Dump UI state when the panel won't respond"]
     ],
     logs:[
+      ["v8.8","current",["Fixed “menu creation failed: menu.load returned false”: the panel now tries three payload shapes (full / flattened / minimal) and remembers which one loads",
+        "Payloads over 6 KB are flattened first, so long menus are no longer rejected on small screens",
+        "If the menu id is already taken, a second id is used automatically",
+        "If the panel still cannot open, it falls back to the chat form UI instead of a single error line",
+        "!buidebug now reports the compat level, payload size and other scripts that may steal menu events"]],
       ["v8.7","current",["Fixed 'nothing but json imports': schem block data is signed bytes and the old decoder treated negatives as a continuation flag, skewing the whole index map — the real cause behind most legacy-format failures",
         "Fixed mcstructure: single-layer block indices and alternate size/palette layouts used to crash with \"map is not a function\"; all three shapes are now accepted",
         "Fixed litematic: 64-bit packed data beyond double precision was decoded wrong; it is now split into high/low 32-bit halves, so long regions no longer vanish",
@@ -931,6 +945,8 @@ function render(){
   }).join("");
 
   bindCopy();
+  if (window.__cvRefresh) window.__cvRefresh();
+  refreshDlState();
 }
 
 function bindCopy(){
@@ -952,13 +968,94 @@ function bindCopy(){
   });
 }
 
-/* 直接下载：先抓成 blob 存盘，失败再退回直链 */
+/* ============ 下载：页面一打开就在后台预取，点按钮秒存 ============ */
+var MIRRORS = [
+  "https://cdn.jsdelivr.net/gh/WuXiaoHax114514/buildermaster@main/BuilderMaster.js",
+  "https://fastly.jsdelivr.net/gh/WuXiaoHax114514/buildermaster@main/BuilderMaster.js",
+  "https://wuxiaohax114514.github.io/buildermaster/BuilderMaster.js",
+  "https://raw.githubusercontent.com/WuXiaoHax114514/buildermaster/main/BuilderMaster.js"
+];
+var _dl = { blob: null, pending: null };
+
+function dlState(text){
+  document.querySelectorAll("[data-dlstate]").forEach(function(el){ el.textContent = text; });
+}
+function refreshDlState(){
+  var d = I18N[lang];
+  if (_dl.blob) dlState(d.dl_ready + " · " + Math.round(_dl.blob.size / 1024) + " KB");
+  else if (_dl.pending) dlState(d.dl_pref);
+  else dlState(d.dl_slow);
+}
+
+function fetchWithTimeout(url, ms){
+  return new Promise(function(resolve, reject){
+    var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = setTimeout(function(){ if (ctrl) { try{ctrl.abort();}catch(e){} } reject(new Error("timeout")); }, ms);
+    fetch(url, { cache: "force-cache", signal: ctrl ? ctrl.signal : undefined }).then(function(r){
+      if (!r.ok) throw new Error("http " + r.status);
+      return r.blob();
+    }).then(function(b){
+      clearTimeout(timer);
+      if (b.size < 10000) throw new Error("too small");
+      resolve(b);
+    }).catch(function(e){ clearTimeout(timer); reject(e); });
+  });
+}
+
+/* 多个镜像同时跑，谁先回来用谁 */
+function firstOk(urls, ms){
+  return new Promise(function(resolve, reject){
+    var done = false, fail = 0;
+    urls.forEach(function(u){
+      fetchWithTimeout(u, ms).then(function(b){
+        if (!done) { done = true; resolve(b); }
+      }, function(){
+        fail++;
+        if (!done && fail === urls.length) reject(new Error("all mirrors failed"));
+      });
+    });
+  });
+}
+
+function prefetchJS(){
+  if (_dl.blob) return Promise.resolve(_dl.blob);
+  if (_dl.pending) return _dl.pending;
+  dlState(I18N[lang].dl_pref);
+  _dl.pending = firstOk(MIRRORS, 20000).then(function(blob){
+    _dl.blob = blob;
+    _dl.pending = null;
+    refreshDlState();
+    return blob;
+  }).catch(function(){
+    _dl.pending = null;
+    dlState(I18N[lang].dl_slow);
+    return null;
+  });
+  return _dl.pending;
+}
+
+function saveBlob(blob, name){
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 10000);
+}
+
+/* 直接下载：有缓存就立刻存盘，没有就等预取 */
 function doDownload(btn){
   var d = I18N[lang];
   var old = btn.textContent;
-  btn.disabled = true;
-  btn.textContent = d.downloading;
   var finish = function(){ btn.disabled = false; btn.textContent = old; };
+
+  if (_dl.blob) {
+    saveBlob(_dl.blob, "BuilderMaster.js");
+    toast("BuilderMaster.js · " + Math.round(_dl.blob.size / 1024) + " KB");
+    return;
+  }
   function viaLink(){
     var a = document.createElement("a");
     a.href = JS_URL;
@@ -968,33 +1065,23 @@ function doDownload(btn){
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-    finish();
   }
   if (!window.fetch) { viaLink(); return; }
-  var srcs = [JS_URL + "?t=" + Date.now(), RAW_URL];
-  function getOne(i){
-    if (i >= srcs.length) return Promise.reject(new Error("all failed"));
-    return fetch(srcs[i], { cache: "no-store" }).then(function(r){
-      if (!r.ok) throw new Error("http " + r.status);
-      return r.blob();
-    }).catch(function(){ return getOne(i + 1); });
-  }
-  getOne(0).then(function(blob){
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement("a");
-    a.href = url;
-    a.download = "BuilderMaster.js";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+
+  btn.disabled = true;
+  btn.textContent = d.downloading;
+  (prefetchJS() || Promise.resolve(null)).then(function(blob){
+    if (blob) { saveBlob(blob, "BuilderMaster.js"); toast("BuilderMaster.js"); }
+    else { viaLink(); }
     finish();
-    toast("BuilderMaster.js");
-  }).catch(function(){ viaLink(); });
+  });
 }
 
 $("downloadBtn").addEventListener("click", function(){ doDownload(this); });
 $("downloadBtn2").addEventListener("click", function(){ doDownload(this); });
+/* 空闲就预取，滚动到下载区也不慌 */
+setTimeout(prefetchJS, 600);
+window.addEventListener("load", function(){ setTimeout(prefetchJS, 1200); });
 $("langBtn").addEventListener("click", function(){
   lang = lang === "zh" ? "en" : "zh";
   localStorage.setItem("bm_lang", lang);
