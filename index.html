@@ -969,12 +969,16 @@ function bindCopy(){
 }
 
 /* ============ 下载：页面一打开就在后台预取，点按钮秒存 ============ */
-var MIRRORS = [
-  "https://cdn.jsdelivr.net/gh/WuXiaoHax114514/buildermaster@main/BuilderMaster.js",
-  "https://fastly.jsdelivr.net/gh/WuXiaoHax114514/buildermaster@main/BuilderMaster.js",
+var JS_MIRRORS = [
   "https://wuxiaohax114514.github.io/buildermaster/BuilderMaster.js",
-  "https://raw.githubusercontent.com/WuXiaoHax114514/buildermaster/main/BuilderMaster.js"
+  "https://raw.githubusercontent.com/WuXiaoHax114514/buildermaster/main/BuilderMaster.js",
+  "https://cdn.jsdelivr.net/gh/WuXiaoHax114514/buildermaster@main/BuilderMaster.js"
 ];
+var VER_MIRRORS = [
+  "https://wuxiaohax114514.github.io/buildermaster/version.json",
+  "https://raw.githubusercontent.com/WuXiaoHax114514/buildermaster/main/version.json"
+];
+var MIN_JS_BYTES = 700 * 1024;   /* 正式包约 984KB，小于这个就是镜像给了半截文件 */
 var _dl = { blob: null, pending: null };
 
 function dlState(text){
@@ -991,37 +995,63 @@ function fetchWithTimeout(url, ms){
   return new Promise(function(resolve, reject){
     var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
     var timer = setTimeout(function(){ if (ctrl) { try{ctrl.abort();}catch(e){} } reject(new Error("timeout")); }, ms);
-    fetch(url, { cache: "force-cache", signal: ctrl ? ctrl.signal : undefined }).then(function(r){
+    fetch(url, { cache: "no-store", signal: ctrl ? ctrl.signal : undefined }).then(function(r){
       if (!r.ok) throw new Error("http " + r.status);
       return r.blob();
     }).then(function(b){
       clearTimeout(timer);
-      if (b.size < 10000) throw new Error("too small");
       resolve(b);
     }).catch(function(e){ clearTimeout(timer); reject(e); });
   });
 }
 
-/* 多个镜像同时跑，谁先回来用谁 */
-function firstOk(urls, ms){
-  return new Promise(function(resolve, reject){
-    var done = false, fail = 0;
-    urls.forEach(function(u){
-      fetchWithTimeout(u, ms).then(function(b){
-        if (!done) { done = true; resolve(b); }
-      }, function(){
-        fail++;
-        if (!done && fail === urls.length) reject(new Error("all mirrors failed"));
+/* 先问一下最新版本号，后面校验下载到的脚本是不是这个版本（防镜像给旧包/半截包） */
+function latestVersion(){
+  var i = 0;
+  function next(){
+    if (i >= VER_MIRRORS.length) return Promise.resolve("");
+    var url = VER_MIRRORS[i++];
+    return fetchWithTimeout(url, 8000).then(function(b){ return b.text(); }).then(function(t){
+      var o = JSON.parse(t);
+      if (o && o.version) return String(o.version);
+      return next();
+    }).catch(next);
+  }
+  return next();
+}
+
+/* 逐个镜像试，每个都要过校验：大小够 + 有 //@version= + 版本号对得上 */
+function fetchJS(expected){
+  var errs = [];
+  var i = 0;
+  function next(){
+    if (i >= JS_MIRRORS.length) {
+      return Promise.reject(new Error(errs.join(" / ") || "全部镜像失败"));
+    }
+    var url = JS_MIRRORS[i++];
+    return fetchWithTimeout(url, 40000).then(function(blob){
+      if (blob.size < MIN_JS_BYTES) throw new Error("文件只有 " + Math.round(blob.size / 1024) + " KB，不完整");
+      return blob.slice(0, 600).text().then(function(head){
+        var m = /\/\/@version=(\d+(?:\.\d+)*)/.exec(head);
+        if (!m) throw new Error("不是 BuilderMaster 脚本");
+        if (expected && m[1] !== expected) throw new Error("镜像还是旧版 v" + m[1]);
+        return blob;
       });
+    }).catch(function(e){
+      errs.push(e && e.message ? e.message : String(e));
+      return next();
     });
-  });
+  }
+  return next();
 }
 
 function prefetchJS(){
   if (_dl.blob) return Promise.resolve(_dl.blob);
   if (_dl.pending) return _dl.pending;
   dlState(I18N[lang].dl_pref);
-  _dl.pending = firstOk(MIRRORS, 20000).then(function(blob){
+  _dl.pending = latestVersion().then(function(ver){
+    return fetchJS(ver);
+  }).then(function(blob){
     _dl.blob = blob;
     _dl.pending = null;
     refreshDlState();
