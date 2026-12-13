@@ -132,6 +132,42 @@ const server = http.createServer((req, res) => {
   run();
 });
 
+/* ---------- 同步到 rentry 页面（国内能直连，客户端离线读它） ---------- */
+const RENTRY_SLUG = process.env.RENTRY_SLUG || 'bm-users';
+const RENTRY_CODE = process.env.RENTRY_CODE || '';
+async function pushRentry() {
+  if (!RENTRY_CODE) return;
+  const snap = {};
+  for (const n of Object.keys(db.users)) {
+    const u = db.users[n];
+    snap[n] = { level: core.levelOf(u), title: u.title || '', created: u.created || 0 };
+  }
+  const ua = 'Mozilla/5.0 (BuilderMaster backend)';
+  try {
+    const r1 = await fetch('https://rentry.org/' + RENTRY_SLUG + '/edit', { headers: { 'User-Agent': ua } });
+    const html = await r1.text();
+    let cookie = '';
+    try {
+      const sc = r1.headers.getSetCookie ? r1.headers.getSetCookie() : [r1.headers.get('set-cookie') || ''];
+      cookie = sc.map(c => String(c).split(';')[0]).filter(Boolean).join('; ');
+    } catch (e) {}
+    const m = /name="csrfmiddlewaretoken" value="([^"]+)"/.exec(html);
+    if (!m) { console.log('rentry: 拿不到 csrf'); return; }
+    const body = new URLSearchParams({
+      csrfmiddlewaretoken: m[1],
+      edit_code: RENTRY_CODE,
+      text: JSON.stringify({ users: snap })
+    });
+    const r2 = await fetch('https://rentry.org/' + RENTRY_SLUG + '/edit', {
+      method: 'POST',
+      headers: { 'User-Agent': ua, 'Cookie': cookie, 'Referer': 'https://rentry.org/' + RENTRY_SLUG + '/edit', 'Content-Type': 'application/x-www-form-urlencoded' },
+      body,
+      redirect: 'manual'
+    });
+    console.log(r2.status < 400 ? 'rentry 账号表已更新（' + Object.keys(snap).length + ' 个）' : 'rentry 更新失败 ' + r2.status);
+  } catch (e) { console.log('rentry fail', e.message); }
+}
+
 /* ---------- 退出时把账号表写回仓库 users.json（客户端离线就用这份） ---------- */
 async function publishSnapshot() {
   if (!GH_TOKEN || !GH_REPO) return;
@@ -163,6 +199,7 @@ async function shutdown(sig) {
   console.log('收到 ' + sig + '，保存数据并导出快照…');
   try { fs.writeFileSync(DB_FILE, JSON.stringify(db, null, 2)); } catch (e) {}
   await publishSnapshot();
+  await pushRentry();
   process.exit(0);
 }
 process.on('SIGINT', () => shutdown('SIGINT'));
