@@ -991,7 +991,12 @@ function refreshDlState(){
   else dlState(d.dl_slow);
 }
 
+function bust(url){
+  return url + (url.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now();
+}
+
 function fetchWithTimeout(url, ms){
+  try { url = bust(url); } catch (eB) {}
   return new Promise(function(resolve, reject){
     var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
     var timer = setTimeout(function(){ if (ctrl) { try{ctrl.abort();}catch(e){} } reject(new Error("timeout")); }, ms);
@@ -1088,7 +1093,7 @@ function doDownload(btn){
   }
   function viaLink(){
     var a = document.createElement("a");
-    a.href = JS_URL;
+    a.href = JS_URL + "?t=" + Date.now();
     a.download = "BuilderMaster.js";
     a.target = "_blank";
     a.rel = "noopener";
