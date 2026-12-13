@@ -45,13 +45,14 @@ h2{font-size:14px;color:#cfe3ff;margin-bottom:6px}
   <div class="sub">仓库 <b>WuXiaoHax114514/buildermaster</b> · 数据文件 <code>users.json</code> · 客户端只读这份文件</div>
 
   <div class="card">
-    <h2>1. GitHub 令牌</h2>
-    <div class="hint">需要一个带 repo 权限的 token（写入用户表用），只存在这台设备的浏览器里。</div>
-    <label>Token</label>
+    <h2>1. 连后端</h2>
+    <div class="hint">填你部署好的后端地址和管理密钥（部署时设的 ADMIN_KEY）。地址存在这台设备浏览器里。</div>
+    <label>后端地址</label>
     <div class="row">
-      <input id="token" class="grow" type="password" placeholder="ghp_...">
-      <button class="primary" onclick="saveToken()">保存并读取</button>
-      <button onclick="forgetToken()">清除</button>
+      <input id="base" class="grow" placeholder="https://xxxx.onrender.com">
+      <input id="key" style="max-width:200px" type="password" placeholder="ADMIN_KEY">
+      <button class="primary" onclick="connect()">连接</button>
+      <button onclick="disconnect()">断开</button>
     </div>
     <div class="msg" id="tokMsg"></div>
   </div>
@@ -76,140 +77,93 @@ h2{font-size:14px;color:#cfe3ff;margin-bottom:6px}
     <div class="hint">规则：7 天没登录 → 冻结；10 天没登录 → 删除。有称号的账号跳过这两条。</div>
     <div class="row" style="margin-top:10px">
       <button onclick="scanExpired()">扫描过期账号</button>
-      <button class="danger" onclick="applyExpired()">一键执行（冻结 + 删除）</button>
+      <button class="danger" onclick="applyExpired()">让服务器立即执行一次</button>
     </div>
     <div class="msg" id="expMsg"></div>
   </div>
 
   <div class="card">
-    <h2>4. 公共频道同步</h2>
-    <div class="hint">连到客户端用的同一个 IRC 频道听 20 秒，把注册 / 上线记录写进最后登录时间。</div>
-    <label>频道</label>
-    <div class="row">
-      <input id="chan" class="grow" value="#buildermaster-wx">
-      <button onclick="syncIrc()">开始同步（20 秒）</button>
-    </div>
+    <h2>4. 说明</h2>
+    <div class="hint">用户最后一次登录时间由客户端心跳写进后端，服务器每 30 分钟自动按规则清理，后台不需要手动同步。</div>
+    <div class="row" style="margin-top:10px"><button onclick="syncIrc()">看看规则</button></div>
     <div class="msg" id="ircMsg"></div>
   </div>
 </div>
 
 <script>
-var REPO='WuXiaoHax114514/buildermaster', PATH='users.json', API='https://api.github.com/repos/'+REPO+'/contents/'+PATH;
-var USERS={}, SHA='', TOK=localStorage.getItem('bm_tok')||'';
+var BASE = localStorage.getItem('bm_base') || '', KEY = localStorage.getItem('bm_key') || '';
+var LIST = [];
 function $(id){return document.getElementById(id)}
 function say(id,t){$(id).textContent=t}
 function day(ms){if(!ms)return '-';var d=new Date(ms);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function levelOf(u){var s=u.created||Date.now();return Math.max(1,Math.floor((Date.now()-s)/86400000)+1)}
 function stateOf(u){if(u.title)return ['称号','ok'];if(u.banned)return ['封禁','bad'];if(u.frozen)return ['冻结','warn'];return ['正常','ok']}
+if(BASE){$('base').value=BASE;$('key').value=KEY;connect()}
 
-if(TOK){$('token').value=TOK;loadUsers()}
-function saveToken(){TOK=$('token').value.trim();localStorage.setItem('bm_tok',TOK);loadUsers()}
-function forgetToken(){localStorage.removeItem('bm_tok');TOK='';$('token').value='';say('tokMsg','已清除')}
-
-function api(method,body){
-  return fetch(API,{method:method,headers:{'Authorization':'Bearer '+TOK,'Accept':'application/vnd.github+json','Content-Type':'application/json'},body:body?JSON.stringify(body):undefined})
-    .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j,status:r.status}})});
+function req(path){
+  return fetch(BASE.replace(/\/+$/,'')+path).then(function(r){return r.json()}).catch(function(e){return {ok:false,reason:e.message}});
 }
-function b64enc(s){return btoa(unescape(encodeURIComponent(s)))}
-function b64dec(s){return decodeURIComponent(escape(atob(s.replace(/\s/g,''))))}
+function connect(){
+  BASE=$('base').value.trim(); KEY=$('key').value.trim();
+  localStorage.setItem('bm_base',BASE); localStorage.setItem('bm_key',KEY);
+  if(!BASE){say('tokMsg','先填后端地址');return}
+  say('tokMsg','连接中…');
+  req('/api/health').then(function(j){
+    if(!j.ok){say('tokMsg','连不上：'+(j.reason||'无响应'));return}
+    say('tokMsg','已连接 · 当前 '+j.users+' 个账号');
+    loadUsers();
+  });
+}
+function disconnect(){localStorage.removeItem('bm_base');localStorage.removeItem('bm_key');BASE='';KEY='';LIST=[];render();say('tokMsg','已断开')}
 
 function loadUsers(){
-  if(!TOK){say('tokMsg','先填 token');return}
-  say('tokMsg','读取中…');
-  api('GET').then(function(r){
-    if(!r.ok){say('tokMsg','读取失败 '+r.status+' '+(r.j.message||''));return}
-    SHA=r.j.sha;
-    try{USERS=JSON.parse(b64dec(r.j.content))}catch(e){USERS={}}
-    say('tokMsg','已读取，共 '+Object.keys(USERS).length+' 个账号');
-    render();
-  }).catch(function(e){say('tokMsg','网络错误：'+e.message)});
+  if(!BASE){say('tokMsg','先连接后端');return}
+  req('/api/admin/list?key='+encodeURIComponent(KEY)).then(function(j){
+    if(!j.ok){say('msg','读取失败：'+(j.reason||''));return}
+    LIST=j.users||[];render();say('msg','共 '+LIST.length+' 个账号');
+  });
 }
-function save(msg){
-  var txt=JSON.stringify(USERS,null,2);
-  return api('PUT',{message:'admin: '+(msg||'update users.json'),content:b64enc(txt),sha:SHA}).then(function(r){
-    if(!r.ok){say('msg','保存失败 '+r.status+' '+(r.j.message||''));return false}
-    SHA=r.j.content.sha;say('msg','已保存到 GitHub · '+new Date().toLocaleTimeString());render();return true;
-  }).catch(function(e){say('msg','保存出错：'+e.message);return false});
+function op(name,qs,okText){
+  req('/api/admin/'+name+'?key='+encodeURIComponent(KEY)+'&'+qs).then(function(j){
+    if(!j.ok){say('msg','操作失败：'+(j.reason||''));return}
+    say('msg',okText||'已保存');
+    loadUsers();
+  });
 }
 function render(){
   var q=($('q').value||'').trim().toLowerCase(), tb=$('tbl').querySelector('tbody');
   tb.innerHTML='';
-  var names=Object.keys(USERS).sort(function(a,b){return (USERS[b].lastSeen||0)-(USERS[a].lastSeen||0)});
-  names.forEach(function(n){
-    var u=USERS[n]||{};
-    if(q && n.toLowerCase().indexOf(q)<0 && String(u.title||'').toLowerCase().indexOf(q)<0)return;
+  LIST.forEach(function(u){
+    if(q && u.name.toLowerCase().indexOf(q)<0 && String(u.title||'').toLowerCase().indexOf(q)<0)return;
     var st=stateOf(u), tr=document.createElement('tr');
-    tr.innerHTML='<td>'+n+'</td><td>Lv.'+levelOf(u)+'</td><td>'+(u.title||'-')+'</td>'+
-      '<td><span class="tag '+st[1]+'">'+st[0]+'</span></td><td>'+day(u.created)+'</td><td>'+day(u.lastSeen)+'</td>'+
-      '<td></td>';
+    tr.innerHTML='<td>'+u.name+'</td><td>Lv.'+u.level+'</td><td>'+(u.title||'-')+'</td>'+
+      '<td><span class="tag '+st[1]+'">'+st[0]+'</span></td><td>'+day(u.created)+'</td><td>'+day(u.lastSeen)+'</td><td></td>';
     var td=tr.lastChild;
-    td.appendChild(btn('称号',function(){var t=prompt('给 '+n+' 设置称号（留空取消）',u.title||'');if(t===null)return;USERS[n].title=t.trim();save('title '+n)}));
-    td.appendChild(btn(u.banned?'解封':'封禁',function(){USERS[n].banned=!USERS[n].banned;if(!USERS[n].banned)delete USERS[n].reason;save('ban '+n)}, u.banned?'':'danger'));
-    td.appendChild(btn(u.frozen?'解冻':'冻结',function(){USERS[n].frozen=!USERS[n].frozen;save('freeze '+n)}));
-    td.appendChild(btn('删除',function(){if(!confirm('删除账号 '+n+'？'))return;delete USERS[n];save('del '+n)},'danger'));
+    td.appendChild(btn('称号',function(){var t=prompt('给 '+u.name+' 设置称号（留空取消）',u.title||'');if(t===null)return;op('title','name='+encodeURIComponent(u.name)+'&title='+encodeURIComponent(t.trim()),'称号已更新')}));
+    td.appendChild(btn(u.banned?'解封':'封禁',function(){op('ban','name='+encodeURIComponent(u.name)+'&on='+(u.banned?'0':'1'),u.banned?'已解封':'已封禁')},u.banned?'':'danger'));
+    td.appendChild(btn(u.frozen?'解冻':'冻结',function(){op('freeze','name='+encodeURIComponent(u.name)+'&on='+(u.frozen?'0':'1'),u.frozen?'已解冻':'已冻结')}));
+    td.appendChild(btn('删除',function(){if(!confirm('删除账号 '+u.name+'？'))return;op('del','name='+encodeURIComponent(u.name),'已删除')},'danger'));
     tb.appendChild(tr);
   });
   if(!tb.children.length){tb.innerHTML='<tr><td colspan="7" style="color:#6f7b8c">没有账号</td></tr>'}
 }
 function btn(t,fn,cls){var b=document.createElement('button');b.className='mini '+(cls||'');b.textContent=t;b.onclick=fn;b.style.marginRight='5px';return b}
 function addUser(){
-  var n=prompt('新用户名（2-16 位，客户端注册时用的名字）');
-  if(!n)return;n=n.trim();
-  if(!/^[\w\u4e00-\u9fa5]{2,16}$/.test(n)){alert('名字不合法');return}
-  if(USERS[n]){alert('已存在');return}
-  USERS[n]={pass:'',created:Date.now(),lastSeen:Date.now(),title:'',banned:false,frozen:false};
-  save('add '+n);
+  var n=prompt('新用户名（2-16 位）');if(!n)return;
+  var pw=prompt('给 TA 设个初始密码（可留空，留空则只能本人注册时设）')||'';
+  op('add','name='+encodeURIComponent(n.trim())+'&pass='+encodeURIComponent(pw),'已新增');
 }
-var EXP={freeze:[],del:[]};
 function scanExpired(){
-  EXP={freeze:[],del:[]};
-  var now=Date.now();
-  Object.keys(USERS).forEach(function(n){
-    var u=USERS[n]||{};if(u.title)return;
+  var now=Date.now(),fz=[],del=[];
+  LIST.forEach(function(u){
+    if(u.title)return;
     var last=u.lastSeen||u.created||0;if(!last)return;
     var d=(now-last)/86400000;
-    if(d>=10)EXP.del.push(n);else if(d>=7&&!u.frozen)EXP.freeze.push(n);
+    if(d>=10)del.push(u.name);else if(d>=7&&!u.frozen)fz.push(u.name);
   });
-  say('expMsg','7 天未登录待冻结：'+(EXP.freeze.join('、')||'无')+' ｜ 10 天未登录待删除：'+(EXP.del.join('、')||'无'));
+  say('expMsg','7 天未登录待冻结：'+(fz.join('、')||'无')+' ｜ 10 天未登录待删除：'+(del.join('、')||'无')+'（点右边按钮让服务器直接执行）');
 }
-function applyExpired(){
-  if(!EXP.freeze.length&&!EXP.del.length){scanExpired();if(!EXP.freeze.length&&!EXP.del.length){say('expMsg','没有过期账号');return}}
-  if(!confirm('冻结 '+EXP.freeze.length+' 个、删除 '+EXP.del.length+' 个账号？'))return;
-  EXP.freeze.forEach(function(n){if(USERS[n])USERS[n].frozen=true});
-  EXP.del.forEach(function(n){delete USERS[n]});
-  save('cleanup').then(function(ok){if(ok){say('expMsg','已执行：冻结 '+EXP.freeze.length+'，删除 '+EXP.del.length);EXP={freeze:[],del:[]}}});
-}
-function syncIrc(){
-  var chan=($('chan').value||'').trim()||'#buildermaster-wx';
-  say('ircMsg','连接公共频道 '+chan+' …');
-  var hits=0;
-  try{
-    var ws=new WebSocket('wss://web.libera.chat/webirc/websocket/');
-    var nick='BMadmin'+Math.floor(Math.random()*9000+1000);
-    ws.onopen=function(){ws.send('NICK '+nick+'\r\nUSER '+nick+' 0 * :admin\r\nJOIN '+chan+'\r\n')};
-    ws.onmessage=function(ev){
-      String(ev.data||'').split(/\r?\n/).forEach(function(line){
-        var reg=/\[BM-REG\]\s*([\w\u4e00-\u9fa5]{2,16})\s*\|\s*(\d{10,})/.exec(line);
-        if(reg){
-          var n=reg[1],ts=parseInt(reg[2],10);
-          if(!USERS[n])USERS[n]={pass:'',created:ts,lastSeen:ts,title:'',banned:false,frozen:false};
-          else{USERS[n].lastSeen=Math.max(USERS[n].lastSeen||0,ts);if(!USERS[n].created)USERS[n].created=ts}
-          hits++;
-        }
-        var tag=/\[Lv(\d+)(?:\|([^\]]*))?\|([\w\u4e00-\u9fa5]{2,16})\]\s*(.+)$/.exec(line);
-        if(tag){
-          var nm=tag[3];
-          if(USERS[nm])USERS[nm].lastSeen=Date.now();
-        }
-      });
-    };
-    setTimeout(function(){
-      try{ws.close()}catch(e){}
-      if(hits){save('irc sync').then(function(){say('ircMsg','同步到 '+hits+' 条注册记录并已写入')})}
-      else say('ircMsg','这 20 秒内没听到新注册（在线的人会在下次登录时更新）');
-    },20000);
-  }catch(e){say('ircMsg','这个浏览器连不上 WebSocket：'+e.message)}
-}
+function applyExpired(){op('cleanup','','清理完成，看日志')}
+function syncIrc(){say('ircMsg','后端会自己在 7 天 / 10 天规则上算，不用再手动同步频道了')}
 </script>
 </body>
 </html>
