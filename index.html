@@ -412,7 +412,7 @@ footer{border-top:1px solid rgba(255,255,255,.08)}
       <a href="#about" data-i18n="nav_about">关于</a>
     </div>
     <div class="right">
-      <span class="ver">v1.0.1-11</span>
+      <span class="ver">v1.0.1-12</span>
       <button class="lang" id="langBtn">EN</button>
     </div>
   </div>
@@ -454,7 +454,7 @@ footer{border-top:1px solid rgba(255,255,255,.08)}
     <div class="dlbox">
       <div class="dlrow">
         <strong>BuilderMaster.js</strong>
-        <span class="pill">v1.0.1-11</span>
+        <span class="pill">v1.0.1-12</span>
         <span style="color:var(--dim);font-size:12.5px" data-i18n="dl_meta">加密发布 · 约 620 KB</span>
       </div>
       <button class="btn primary" id="downloadBtn2" data-i18n="btn_download2">下载 BuilderMaster.js</button>
@@ -658,7 +658,10 @@ var I18N = {
       ["!buidebug","面板点不动时用来排查"]
     ],
     logs:[
-      ["v1.0.1-11","当前版本",["1.0.1-11：账号表多了一个国内能直连的镜像 —— rentry.org/bm-users，服务器退出时会自动写进去",
+      ["v1.0.1-12","当前版本",["1.0.1-12：后端地址换成新的临时隧道；账号表同时写进 rentry.org/bm-users，隧道掉了也不影响看等级和称号",
+        "读取顺序：自建后端 → GitHub raw → ghproxy → jsDelivr → rentry → 脚本内置快照 → 本地缓存",
+        "登录/注册必须后端在线；只读信息（等级、称号、封禁状态、IRC 前缀）全程离线可用"]],
+      ["v1.0.1-11","",["1.0.1-11：账号表多了一个国内能直连的镜像 —— rentry.org/bm-users，服务器退出时会自动写进去",
         "读取顺序：自建后端 → GitHub raw → ghproxy → jsDelivr → rentry 页面 → 脚本内置快照 → 本地缓存，全断也不影响看等级称号",
         "rentry 那份只存等级/称号/注册时间，不含密码；封禁和冻结状态照样生效",
         "12 秒内所有镜像都没响应就自动切离线，不会卡在登录界面"]],
@@ -830,7 +833,10 @@ var I18N = {
       ["!buidebug","Dump UI state when the panel won't respond"]
     ],
     logs:[
-      ["v1.0.1-11","current",["1.0.1-11: added a China-friendly mirror for the account table at rentry.org/bm-users, written automatically when the backend shuts down",
+      ["v1.0.1-12","current",["1.0.1-12: new temporary tunnel address; the account table is mirrored to rentry.org/bm-users so levels and titles survive a tunnel drop",
+        "Lookup order: backend → GitHub raw → ghproxy → jsDelivr → rentry → built-in snapshot → local cache",
+        "Sign-in and registration still need the backend; read-only data (level, title, ban state, IRC prefix) works fully offline"]],
+      ["v1.0.1-11","",["1.0.1-11: added a China-friendly mirror for the account table at rentry.org/bm-users, written automatically when the backend shuts down",
         "Lookup order: backend → GitHub raw → ghproxy → jsDelivr → rentry page → built-in snapshot → local cache, so levels and titles survive a total outage",
         "The rentry copy stores only level, title and registration time — never passwords — while bans and freezes still apply",
         "If nothing answers within 12 seconds the client drops to offline mode instead of hanging on the login screen"]],
