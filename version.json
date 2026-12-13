@@ -1,6 +1,6 @@
 {
-  "version": "8.9",
-  "code": 890,
-  "url": "https://wuxiaohax114514.github.io/buildermaster/BuilderMaster.js",
-  "notes": "v8.9：改用客户端全局 loadMenu/showMenu 接口并丢到游戏线程创建，修 8.8 仍打不开的菜单"
+  "version": "1.0.0Peo",
+  "code": 1000,
+  "file": "BuilderMaster.js",
+  "notes": "重置版：云账户 / 等级 / 称号 / 公共频道 .i，更新改为强制"
 }
