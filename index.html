@@ -412,7 +412,7 @@ footer{border-top:1px solid rgba(255,255,255,.08)}
       <a href="#about" data-i18n="nav_about">关于</a>
     </div>
     <div class="right">
-      <span class="ver">v1.0.1-12</span>
+      <span class="ver">v1.0.1-13</span>
       <button class="lang" id="langBtn">EN</button>
     </div>
   </div>
@@ -454,7 +454,7 @@ footer{border-top:1px solid rgba(255,255,255,.08)}
     <div class="dlbox">
       <div class="dlrow">
         <strong>BuilderMaster.js</strong>
-        <span class="pill">v1.0.1-12</span>
+        <span class="pill">v1.0.1-13</span>
         <span style="color:var(--dim);font-size:12.5px" data-i18n="dl_meta">加密发布 · 约 620 KB</span>
       </div>
       <button class="btn primary" id="downloadBtn2" data-i18n="btn_download2">下载 BuilderMaster.js</button>
@@ -658,7 +658,11 @@ var I18N = {
       ["!buidebug","面板点不动时用来排查"]
     ],
     logs:[
-      ["v1.0.1-12","当前版本",["1.0.1-12：后端地址换成新的临时隧道；账号表同时写进 rentry.org/bm-users，隧道掉了也不影响看等级和称号",
+      ["v1.0.1-13","当前版本",[".mcstructure 调色板兼容三种新写法（default.block_palette / block_palette / {序号:名字}），新版导出的结构不再报「缺少 palette」",
+        ".mcworld 里没有 structures 时，会当作压缩包再翻一遍，找里面的 bdx / json / schem / litematic",
+        ".bdx 引擎解析失败时会按 zip / NBT / JSON 再试一遍，并给出能拿去排查的错误",
+        "后端地址输入加了校验：自动去掉 ? 后面的跟踪参数，先探 /api/health 再保存，贴错网页地址会被拦下"]],
+      ["v1.0.1-12","",["1.0.1-12：后端地址换成新的临时隧道；账号表同时写进 rentry.org/bm-users，隧道掉了也不影响看等级和称号",
         "读取顺序：自建后端 → GitHub raw → ghproxy → jsDelivr → rentry → 脚本内置快照 → 本地缓存",
         "登录/注册必须后端在线；只读信息（等级、称号、封禁状态、IRC 前缀）全程离线可用"]],
       ["v1.0.1-11","",["1.0.1-11：账号表多了一个国内能直连的镜像 —— rentry.org/bm-users，服务器退出时会自动写进去",
@@ -833,7 +837,11 @@ var I18N = {
       ["!buidebug","Dump UI state when the panel won't respond"]
     ],
     logs:[
-      ["v1.0.1-12","current",["1.0.1-12: new temporary tunnel address; the account table is mirrored to rentry.org/bm-users so levels and titles survive a tunnel drop",
+      ["v1.0.1-13","current",[".mcstructure palettes now accept three newer shapes (default.block_palette / block_palette / {index:name}), so freshly exported structures stop failing with missing palette",
+        "When a .mcworld has no structures folder it is re-read as an archive and any bdx / json / schem / litematic inside is used",
+        "When the engine's .bdx reader throws, the file is retried as zip / NBT / JSON and the error now says what to send in",
+        "Backend URL input is validated: query params are stripped, /api/health is probed before saving, and pasting a web page link is rejected"]],
+      ["v1.0.1-12","",["1.0.1-12: new temporary tunnel address; the account table is mirrored to rentry.org/bm-users so levels and titles survive a tunnel drop",
         "Lookup order: backend → GitHub raw → ghproxy → jsDelivr → rentry → built-in snapshot → local cache",
         "Sign-in and registration still need the backend; read-only data (level, title, ban state, IRC prefix) works fully offline"]],
       ["v1.0.1-11","",["1.0.1-11: added a China-friendly mirror for the account table at rentry.org/bm-users, written automatically when the backend shuts down",
