@@ -1,0 +1,12 @@
+{
+  "users": {
+    "testuser": {
+      "pass": "d30fd9b4e74c87fce7d2496a006353a6",
+      "created": 1797164666086,
+      "lastSeen": 1797164666107,
+      "title": "",
+      "banned": false,
+      "frozen": false
+    }
+  }
+}
