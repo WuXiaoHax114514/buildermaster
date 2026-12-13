@@ -1,6 +1,6 @@
 {
-  "version": "8.8",
-  "code": 880,
+  "version": "8.9",
+  "code": 890,
   "url": "https://wuxiaohax114514.github.io/buildermaster/BuilderMaster.js",
-  "notes": "v8.8：修菜单打不开（menu.load 返回 false），兼容三档写法 + 备用面板"
+  "notes": "v8.9：改用客户端全局 loadMenu/showMenu 接口并丢到游戏线程创建，修 8.8 仍打不开的菜单"
 }
