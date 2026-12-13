@@ -39,6 +39,7 @@ function save() {
     saveTimer = null;
     const tmp = DB_FILE + '.tmp';
     try { fs.writeFileSync(tmp, JSON.stringify(db, null, 2)); fs.renameSync(tmp, DB_FILE); } catch (e) { console.error('save fail', e.message); }
+    try { ghPush(); } catch (e2) {}
   }, 50);
 }
 
@@ -74,6 +75,69 @@ function publicTable() {
     out[n] = { level: levelOf(u), title: u.title || '', created: u.created || 0 };
   }
   return out;
+}
+
+/* ---------- 可选：数据自动存回 GitHub ----------
+   免费主机（Render / ClawCloud / Koyeb / Zeabur）重启会清空磁盘，
+   设了 GH_TOKEN + GH_REPO 就会把 db.json 提交回仓库，下次启动自动拉回来。 */
+const GH_TOKEN = process.env.GH_TOKEN || '';
+const GH_REPO = process.env.GH_REPO || '';       // 形如 WuXiaoHax114514/buildermaster
+const GH_PATH = process.env.GH_PATH || 'server/db.json';
+const GH_BRANCH = process.env.GH_BRANCH || 'main';
+let ghSha = '';
+
+function ghRequest(method, body, cb) {
+  const https = require('https');
+  const opts = {
+    hostname: 'api.github.com',
+    path: '/repos/' + GH_REPO + '/contents/' + GH_PATH + (method === 'GET' ? '?ref=' + GH_BRANCH : ''),
+    method: method,
+    headers: {
+      'Authorization': 'Bearer ' + GH_TOKEN,
+      'Accept': 'application/vnd.github+json',
+      'User-Agent': 'BuilderMaster-backend'
+    }
+  };
+  const req = https.request(opts, res => {
+    let d = '';
+    res.on('data', c => d += c);
+    res.on('end', () => { try { cb(null, JSON.parse(d)); } catch (e) { cb(e); } });
+  });
+  req.on('error', e => cb(e));
+  if (body) req.write(JSON.stringify(body));
+  req.end();
+}
+
+function ghPull() {
+  if (!GH_TOKEN || !GH_REPO) return;
+  ghRequest('GET', null, (err, j) => {
+    if (err || !j || !j.content) { console.log('gh pull: 没有远端存档，从空表开始'); return; }
+    try {
+      const txt = Buffer.from(j.content, 'base64').toString('utf8');
+      const data = JSON.parse(txt);
+      if (data && data.users && Object.keys(data.users).length) {
+        db = data;
+        ghSha = j.sha || '';
+        console.log('gh pull: 已恢复 ' + Object.keys(db.users).length + ' 个账号');
+      }
+      ghSha = j.sha || ghSha;
+    } catch (e) { console.log('gh pull fail', e.message); }
+  });
+}
+
+let ghTimer = null;
+function ghPush() {
+  if (!GH_TOKEN || !GH_REPO) return;
+  if (ghTimer) return;
+  ghTimer = setTimeout(() => {
+    ghTimer = null;
+    const content = Buffer.from(JSON.stringify(db, null, 2)).toString('base64');
+    ghRequest('PUT', { message: 'db: auto save ' + new Date().toISOString(), content, sha: ghSha || undefined, branch: GH_BRANCH }, (err, j) => {
+      if (err) { console.log('gh push fail', err.message); return; }
+      if (j && j.content && j.content.sha) { ghSha = j.content.sha; console.log('gh push ok'); }
+      else if (j && j.message) { console.log('gh push', j.message); }
+    });
+  }, 4000);
 }
 
 function send(res, code, obj) {
@@ -200,3 +264,5 @@ http.createServer((req, res) => {
   console.log('BuilderMaster backend listening on :' + PORT);
   console.log('ADMIN_KEY = ' + ADMIN_KEY);
 });
+
+ghPull();
