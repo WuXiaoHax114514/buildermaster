@@ -412,7 +412,7 @@ footer{border-top:1px solid rgba(255,255,255,.08)}
       <a href="#about" data-i18n="nav_about">关于</a>
     </div>
     <div class="right">
-      <span class="ver">v1.0.1-13</span>
+      <span class="ver">v1.0.1-14</span>
       <button class="lang" id="langBtn">EN</button>
     </div>
   </div>
@@ -454,7 +454,7 @@ footer{border-top:1px solid rgba(255,255,255,.08)}
     <div class="dlbox">
       <div class="dlrow">
         <strong>BuilderMaster.js</strong>
-        <span class="pill">v1.0.1-13</span>
+        <span class="pill">v1.0.1-14</span>
         <span style="color:var(--dim);font-size:12.5px" data-i18n="dl_meta">加密发布 · 约 620 KB</span>
       </div>
       <button class="btn primary" id="downloadBtn2" data-i18n="btn_download2">下载 BuilderMaster.js</button>
@@ -658,7 +658,12 @@ var I18N = {
       ["!buidebug","面板点不动时用来排查"]
     ],
     logs:[
-      ["v1.0.1-13","当前版本",[".mcstructure 调色板兼容三种新写法（default.block_palette / block_palette / {序号:名字}），新版导出的结构不再报「缺少 palette」",
+      ["v1.0.1-14","当前版本",["默认放置模式改为 replace，导入不再把旧方块砸成掉落物",
+        "新增掉落物清理：!bclean 立即清一次、!bitems 开/关每 2 秒循环 kill @e[type=item]，设置页可调半径",
+        "聊天栏屏蔽补齐：sendcommandfeedback 与服务端回显一并拦截，只放行报错",
+        "格式兼容补齐：未压缩 schem/schematic、gz 里的 mcstructure、zip 混装结构、.nbt/.struct、JSON 文本兜底",
+        "登录系统与房间/公共频道全部移除，脚本不再联网读账号表"]],
+      ["v1.0.1-13","历史版本",[".mcstructure 调色板兼容三种新写法（default.block_palette / block_palette / {序号:名字}），新版导出的结构不再报「缺少 palette」",
         ".mcworld 里没有 structures 时，会当作压缩包再翻一遍，找里面的 bdx / json / schem / litematic",
         ".bdx 引擎解析失败时会按 zip / NBT / JSON 再试一遍，并给出能拿去排查的错误",
         "后端地址输入加了校验：自动去掉 ? 后面的跟踪参数，先探 /api/health 再保存，贴错网页地址会被拦下"]],
@@ -837,7 +842,12 @@ var I18N = {
       ["!buidebug","Dump UI state when the panel won't respond"]
     ],
     logs:[
-      ["v1.0.1-13","current",[".mcstructure palettes now accept three newer shapes (default.block_palette / block_palette / {index:name}), so freshly exported structures stop failing with missing palette",
+      ["v1.0.1-14","current",["Default place mode is now replace, so imports no longer smash old blocks into item drops",
+        "New drop cleaner: !bclean clears once, !bitems toggles a 2s kill @e[type=item] loop, radius adjustable in settings",
+        "Chat shield now also mutes sendcommandfeedback and server echo, keeping only errors",
+        "Format coverage: raw schem/schematic, gz-wrapped mcstructure, mixed zips, .nbt/.struct, JSON text fallback",
+        "Login system and public channel removed entirely; the script no longer reads any account table online"]],
+      ["v1.0.1-13","older",[".mcstructure palettes now accept three newer shapes (default.block_palette / block_palette / {index:name}), so freshly exported structures stop failing with missing palette",
         "When a .mcworld has no structures folder it is re-read as an archive and any bdx / json / schem / litematic inside is used",
         "When the engine's .bdx reader throws, the file is retried as zip / NBT / JSON and the error now says what to send in",
         "Backend URL input is validated: query params are stripped, /api/health is probed before saving, and pasting a web page link is rejected"]],
