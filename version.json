@@ -1,6 +1,6 @@
 {
-  "version": "1.0.1-13",
-  "code": 113,
+  "version": "1.0.1-14",
+  "code": 114,
   "file": "BuilderMaster.js",
-  "notes": "1.0.1-13：修 mcstructure 调色板、mcworld/bdx 兜底、后端地址校验"
+  "notes": "1.0.1-14：不再产生掉落物+掉落物清理、聊天栏屏蔽彻底、格式兼容补齐、移除登录与公共频道"
 }
