@@ -659,6 +659,9 @@ var I18N = {
     ],
     logs:[
       ["v1.0.1-14","当前版本",["默认放置模式改为 replace，导入不再把旧方块砸成掉落物",
+        "原生 .bdx 解析器（BD@ + brotli）：星白地铁主城 26886 方块实测可导入，含箱子/告示牌 NBT",
+        "IRC 公共频道：!bnick 名字 → .i 内容 直接发言，设置页可改服务器/频道/自动连接",
+        "内部版：IRC 发言自动带 §l§4§oDev开发§r 称号前缀",
         "新增掉落物清理：!bclean 立即清一次、!bitems 开/关每 2 秒循环 kill @e[type=item]，设置页可调半径",
         "聊天栏屏蔽补齐：sendcommandfeedback 与服务端回显一并拦截，只放行报错",
         "格式兼容补齐：未压缩 schem/schematic、gz 里的 mcstructure、zip 混装结构、.nbt/.struct、JSON 文本兜底",
@@ -843,6 +846,9 @@ var I18N = {
     ],
     logs:[
       ["v1.0.1-14","current",["Default place mode is now replace, so imports no longer smash old blocks into item drops",
+        "Native .bdx parser (BD@ + brotli): 26886-block file tested, chest/sign NBT included",
+        "IRC channel: !bnick name then .i message; server/channel/autoconnect in settings",
+        "Internal edition: IRC messages prefixed with the Dev开发 title",
         "New drop cleaner: !bclean clears once, !bitems toggles a 2s kill @e[type=item] loop, radius adjustable in settings",
         "Chat shield now also mutes sendcommandfeedback and server echo, keeping only errors",
         "Format coverage: raw schem/schematic, gz-wrapped mcstructure, mixed zips, .nbt/.struct, JSON text fallback",
