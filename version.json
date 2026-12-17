@@ -1,6 +1,6 @@
 {
-  "version": "1.0.1-14",
-  "code": 114,
+  "version": "1.0.1-15",
+  "code": 115,
   "file": "BuilderMaster.js",
-  "notes": "1.0.1-14：原生 bdx+brotli、IRC 频道、掉落物清理、聊天屏蔽、格式兼容、移除登录"
+  "notes": "1.0.1-15：修 ImGui 闪屏闪退（改渲染帧钩子 + End 强制配对）、客户端缺 global/atob/clientMessage 自带兜底、表单面板兜底、命令方块非法换行归一化、进度条与水印可自定义、主面板收敛为 5 个总面板"
 }
