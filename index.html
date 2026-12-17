@@ -421,7 +421,7 @@ footer{border-top:1px solid rgba(255,255,255,.08)}
       <a href="#about" data-i18n="nav_about">关于</a>
     </div>
     <div class="right">
-      <span class="ver">v1.0.1-15</span>
+      <span class="ver">v1.0.1-16</span>
       <button class="lang" id="langBtn">EN</button>
     </div>
   </div>
@@ -463,8 +463,8 @@ footer{border-top:1px solid rgba(255,255,255,.08)}
     <div class="dlbox">
       <div class="dlrow">
         <strong>BuilderMaster.js</strong>
-        <span class="pill">v1.0.1-15</span>
-        <span style="color:var(--dim);font-size:12.5px" data-i18n="dl_meta">加密发布 · 约 3.0 MB</span>
+        <span class="pill">v1.0.1-16</span>
+        <span style="color:var(--dim);font-size:12.5px" data-i18n="dl_meta">加密发布 · 约 3.1 MB</span>
       </div>
       <button class="btn primary" id="downloadBtn2" data-i18n="btn_download2">下载 BuilderMaster.js</button>
       <p class="hint" data-i18n="dl_hint">点上面按钮直接存成文件；手机端如果没反应，长按下面地址另存为。</p>
@@ -554,7 +554,7 @@ footer{border-top:1px solid rgba(255,255,255,.08)}
     <div class="vgrid" id="vGrid"></div>
 
     <div class="about-card" style="margin-top:22px">
-      <div class="about-row"><span class="k" data-i18n="about_ver">当前版本</span><span class="v" id="aboutVer">v1.0.1-15</span></div>
+      <div class="about-row"><span class="k" data-i18n="about_ver">当前版本</span><span class="v" id="aboutVer">v1.0.1-16</span></div>
       <div class="about-row"><span class="k" data-i18n="about_free">授权</span><span class="v" data-i18n="about_free_v">免费发布，永久免费，禁止倒卖</span></div>
       <div class="about-row"><span class="k" data-i18n="about_mail">反馈</span><span class="v" data-i18n="about_fb_v">B 站私信 / 视频评论区</span></div>
     </div>
@@ -588,14 +588,12 @@ var I18N = {
     tut_h:"教程", tut_s:"六节，从装脚本到导出成品。",
     dl_h:"下载与更新", dl_s:"脚本放 resources/script/ 目录，进游戏输入 !b 打开面板。",
     dl_btn:"下载",
-    dl_ed_hint:"四个版本功能完全一样，区别只在面板长什么样。不确定就下公开版。",
+    dl_ed_hint:"两个版本功能完全一样，区别只在面板长什么样。不确定就下公开版。",
     eds:[
-      {f:"BuilderMaster.js",n:"公开版",hot:1,s:"推荐。主面板 + 备用表单双通道，哪条能弹就走哪条，最稳。"},
-      {f:"BuilderMaster-ImGui版.js",n:"ImGui 版",s:"右上角浮窗界面，跟着渲染帧画。客户端没有渲染帧钩子会自动退回普通面板。"},
-      {f:"BuilderMaster-内部版.js",n:"内部版",s:"和公开版一样，多了内部称号标记。"},
-      {f:"BuilderMaster-单层版.js",n:"单层版",s:"只压一层壳，体积一半，加载最快；部分机型加载器挑包时用它。"}
+      {f:"BuilderMaster.js",n:"公开版",hot:1,s:"推荐。面板 + 备用表单双通道，哪条能弹就走哪条；水印、右上角功能列表、进度条全在。"},
+      {f:"BuilderMaster-ImGui版.js",n:"ImGui 版",s:"右上角浮窗界面，跟着渲染帧画；客户端没有渲染帧钩子会自动退回普通面板。"}
     ],
-    dl_meta:"加密发布 · 约 3.0 MB",
+    dl_meta:"加密发布 · 约 3.1 MB",
     dl_hint:"点上面按钮直接存成文件；手机端如果没反应，长按下面地址另存为。",
     dl_src:"更新源", dl_src_note:"填一次，以后永久有效",
     dl_src_hint:"设置 · 语言与更新 → ▸ 输入更新源网址 → 粘贴。默认已内置，不填也能自动更新。",
@@ -676,7 +674,18 @@ var I18N = {
       ["!buidebug","面板点不动时用来排查"]
     ],
     logs:[
-      ["v1.0.1-15","当前版本",[
+      ["v1.0.1-16","当前版本",[
+        "修 .mcstructure 导入乱掉、方向不对：官方 block_indices 是 ZYX 顺序（Z 变最快、X 最慢），以前按 X 最快读，整栋建筑会错位并转 90°",
+        "同一个顺序错误也导致方块实体对不上，所以箱子/告示牌没文字、命令方块没命令 —— 现在 NBT 跟着方块走，命令和牌子文字都会写进去",
+        "修 .mcworld 打不开：zip 支持 UTF-8 中文文件名、zip64、没有中央目录的包，包里再套包也会往里翻一层",
+        ".mcworld 是世界存档（只有 db/）时直接说清楚「这里面没有建筑结构」，不再甩一句解析失败",
+        "文字/悬浮层换了一套更稳的接口顺序：优先用客户端全局 createText / updateTextColor / updateTextScale，其次才是各种写法的 gui.Text",
+        "右下角水印恢复了：默认按屏幕尺寸贴右下角（不再硬写 490,225 写到屏幕外），Settings/水印.txt 照 水印.js 改，!bwreload 即时生效",
+        "新增屏幕下方常驻进度文字：不开面板也能看到「导入 42.3%」，跑完自动消失（设置里可关）",
+        "新增右上角功能列表（gui.ArrayList）：建筑 / 导入 / 选区 / 设置 / 帮助，点一下直接开面板",
+        "新增 !bov 自检：报告用的是哪种文字接口、水印/功能列表/进度条/右上信息条到底在不在",
+        "只发布公开版和 ImGui 版，内部版与单层版不再对外发"]],
+      ["v1.0.1-15","历史版本",[
         "修 ImGui 版闪屏后闪退：不再用 setInterval 抢画，改成跟引擎渲染帧钩子画；Begin / End 用 finally 强制配对，栈不会再越堆越深，连续失败 3 次自动停用",
         "ImGui 版启动后 1.5 秒内探测不到渲染帧钩子，就判定这客户端不支持浮窗，自动退回普通面板并提示一句，不会白闪",
         "修「JS加载成功但毫无反应」：客户端没有 global / atob / 全局 clientMessage / executeCommand，脚本全部自带兜底，不再在第一条语句就静默中止",
@@ -791,17 +800,15 @@ var I18N = {
     dl_btn:"Download",
     dl_ed_hint:"All four builds do the same thing; only the panel differs. Pick the public one if unsure.",
     eds:[
-      {f:"BuilderMaster.js",n:"Public",hot:1,s:"Recommended. Menu panel plus form fallback — whichever opens is used."},
-      {f:"BuilderMaster-ImGui版.js",n:"ImGui",s:"Floating window drawn on render frames; falls back to the normal panel if the client has no hook."},
-      {f:"BuilderMaster-内部版.js",n:"Internal",s:"Same as public, with the internal title tag."},
-      {f:"BuilderMaster-单层版.js",n:"Single-layer",s:"One packing layer, half the size, fastest to load; use it when a loader rejects the big file."}
+      {f:"BuilderMaster.js",n:"Public",hot:1,s:"Recommended. Panel plus form fallback — whichever opens is used; watermark, top-right list and progress bar included."},
+      {f:"BuilderMaster-ImGui版.js",n:"ImGui",s:"Floating window drawn on render frames; falls back to the normal panel when the client has no hook."}
     ],
     copy:"Copy", copied:"Copied", downloading:"Downloading…", dl_fail:"Download failed, long-press the URL instead",
     dl_pref:"Preloading the script in background…", dl_ready:"Cached, download starts instantly", dl_slow:"Preload failed, the button will use the direct link",
     feat_h:"What it does", feat_s:"Everything lives in the in-game dark panel. Tap, don't type.",
     tut_h:"Tutorial", tut_s:"Six short chapters, from install to export.",
     dl_h:"Download & update", dl_s:"Drop the script into resources/script/, then type !b in chat.",
-    dl_meta:"Encrypted · about 3.0 MB",
+    dl_meta:"Encrypted · about 3.1 MB",
     dl_hint:"The button saves the file directly. On mobile, long-press the URL below if it does nothing.",
     dl_src:"Update source", dl_src_note:"Set it once, valid forever",
     dl_src_hint:"Settings · Language & update → Set update URL → paste. It is built in already, so this is optional.",
@@ -883,7 +890,18 @@ var I18N = {
       ["!buidebug","Dump UI state when the panel won't respond"]
     ],
     logs:[
-      ["v1.0.1-15","current",[
+      ["v1.0.1-16","current",[
+        "Fixed scrambled and rotated .mcstructure imports: the official block_indices order is ZYX (Z fastest, X slowest) while the reader used X-fastest, so every building shifted and turned 90 degrees",
+        "That same order bug also detached block entities — signs lost their text and command blocks lost their commands; NBT now follows the block and is written on import",
+        "Fixed .mcworld failing to open: zip now handles UTF-8 Chinese names, zip64 and archives without a central directory, and nested packages are opened one more level",
+        "A world save that only has db/ now says plainly that it contains no structure instead of a generic parse error",
+        "Overlay text now prefers the client's global createText / updateTextColor / updateTextScale and only then the various gui.Text shapes",
+        "Bottom-right watermark works again: anchored to the real screen size instead of a hardcoded 490,225 off-screen; edit Settings/水印.txt as in 水印.js and reload",
+        "New always-on progress line at the bottom of the screen: shows 42.3% imported without opening any panel, and disappears when done (toggle in settings)",
+        "New top-right feature list (gui.ArrayList): build / import / select / settings / help, one tap opens the panel",
+        "New !bov self-check: reports which text API worked and whether watermark, list, progress line and HUD exist",
+        "Only the public and ImGui builds are published now; internal and single-layer builds are no longer distributed"]],
+      ["v1.0.1-15","older",[
         "ImGui build no longer flickers then crashes: drawing follows the engine render-frame hook instead of a 60ms setInterval, Begin/End are paired in a finally block so the stack cannot grow, and 3 failed frames disable it",
         "The ImGui build probes for a render hook for 1.5s; if the client never calls one it falls back to the normal panel and says so instead of flashing",
         "Fixed loaded-but-silent startups: the client ships no global / atob / global clientMessage / executeCommand, so the script now carries its own fallbacks",
