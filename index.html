@@ -626,7 +626,7 @@ var I18N = {
       { tab:"① 安装", title:"装脚本", steps:[
         ["找到目录","用文件管理器进到存档目录的资源包，路径是 <code>resources/script/</code>，没有这个文件夹就自己建一个。"],
         ["放进去","把下载的 BuilderMaster.js 直接拖进 script 文件夹，名字别改。"],
-        ["重进世界","退出存档再进去，聊天栏会打出 BuilderMaster v1.0.1-15 已加载。"],
+        ["重进世界","退出存档再进去，聊天栏会打出 BuilderMaster v1.0.1-16 已加载。"],
         ["打开面板","输入 <code>!b</code>，或者点左边的脚本菜单 → 建筑。"],
       ], note:"script 目录里只能有一份 BuilderMaster，旧版本要删掉，否则两个脚本会互相抢事件，表现为点不动、刷屏。"},
       { tab:"② 选区", title:"框出一块地方", steps:[
@@ -842,7 +842,7 @@ var I18N = {
       { tab:"① Install", title:"Install the script", steps:[
         ["Find the folder","Open your world folder and go to <code>resources/script/</code>. Create it if missing."],
         ["Drop it in","Copy BuilderMaster.js into that folder. Keep the file name."],
-        ["Reload the world","Leave and re-enter the world; chat prints BuilderMaster v1.0.1-15 loaded."],
+        ["Reload the world","Leave and re-enter the world; chat prints BuilderMaster v1.0.1-16 loaded."],
         ["Open the panel","Type <code>!b</code>, or use the in-game script menu."]
       ], note:"Keep exactly one copy of BuilderMaster in script/. Old versions fight over events, which shows up as taps doing nothing."},
       { tab:"② Select", title:"Select an area", steps:[
@@ -1049,7 +1049,7 @@ function render(){
     eg.innerHTML = d.eds.map(function(e){
       var url = JS_BASE + "/" + e.f;
       return '<div class="ed"><div class="hd"><b>' + e.n + '</b>' +
-        '<span class="badge' + (e.hot ? ' hot' : '') + '">v1.0.1-15</span></div>' +
+        '<span class="badge' + (e.hot ? ' hot' : '') + '">v1.0.1-16</span></div>' +
         '<p>' + e.s + '</p><div class="acts">' +
         '<button class="btn sm" data-dl="' + e.f + '">' + d.dl_btn + '</button>' +
         '<button class="copy" data-copy="' + url.replace(/"/g, '&quot;') + '">' + (lang === 'zh' ? '复制链接' : 'Copy link') + '</button>' +
