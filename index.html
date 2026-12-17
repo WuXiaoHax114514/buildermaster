@@ -587,7 +587,7 @@ var I18N = {
     feat_h:"能干什么", feat_s:"全部功能都在游戏内的黑色面板里，点就行，不用敲命令。",
     tut_h:"教程", tut_s:"六节，从装脚本到导出成品。",
     dl_h:"下载与更新", dl_s:"脚本放 resources/script/ 目录，进游戏输入 !b 打开面板。",
-    dl_btn:"下载", dl_meta:"加密发布 · 约 3.0 MB",
+    dl_btn:"下载",
     dl_ed_hint:"四个版本功能完全一样，区别只在面板长什么样。不确定就下公开版。",
     eds:[
       {f:"BuilderMaster.js",n:"公开版",hot:1,s:"推荐。主面板 + 备用表单双通道，哪条能弹就走哪条，最稳。"},
@@ -595,7 +595,7 @@ var I18N = {
       {f:"BuilderMaster-内部版.js",n:"内部版",s:"和公开版一样，多了内部称号标记。"},
       {f:"BuilderMaster-单层版.js",n:"单层版",s:"只压一层壳，体积一半，加载最快；部分机型加载器挑包时用它。"}
     ],
-    dl_meta:"加密发布 · 约 620 KB",
+    dl_meta:"加密发布 · 约 3.0 MB",
     dl_hint:"点上面按钮直接存成文件；手机端如果没反应，长按下面地址另存为。",
     dl_src:"更新源", dl_src_note:"填一次，以后永久有效",
     dl_src_hint:"设置 · 语言与更新 → ▸ 输入更新源网址 → 粘贴。默认已内置，不填也能自动更新。",
@@ -628,7 +628,7 @@ var I18N = {
       { tab:"① 安装", title:"装脚本", steps:[
         ["找到目录","用文件管理器进到存档目录的资源包，路径是 <code>resources/script/</code>，没有这个文件夹就自己建一个。"],
         ["放进去","把下载的 BuilderMaster.js 直接拖进 script 文件夹，名字别改。"],
-        ["重进世界","退出存档再进去，聊天栏会打出 BuilderMaster v8.7 已加载。"],
+        ["重进世界","退出存档再进去，聊天栏会打出 BuilderMaster v1.0.1-15 已加载。"],
         ["打开面板","输入 <code>!b</code>，或者点左边的脚本菜单 → 建筑。"],
       ], note:"script 目录里只能有一份 BuilderMaster，旧版本要删掉，否则两个脚本会互相抢事件，表现为点不动、刷屏。"},
       { tab:"② 选区", title:"框出一块地方", steps:[
@@ -788,7 +788,7 @@ var I18N = {
     tag:"NetEase Minecraft · RunAway JS BUILD TOOL",
     lead:"Import, export, selection, generators and watermark — all in one panel. No commands to memorise. Free, forever.",
     btn_download:"Download JS", btn_download2:"Download BuilderMaster.js", btn_tutorial:"Read tutorial",
-    dl_btn:"Download", dl_meta:"Encrypted build · ~3.0 MB",
+    dl_btn:"Download",
     dl_ed_hint:"All four builds do the same thing; only the panel differs. Pick the public one if unsure.",
     eds:[
       {f:"BuilderMaster.js",n:"Public",hot:1,s:"Recommended. Menu panel plus form fallback — whichever opens is used."},
@@ -801,7 +801,7 @@ var I18N = {
     feat_h:"What it does", feat_s:"Everything lives in the in-game dark panel. Tap, don't type.",
     tut_h:"Tutorial", tut_s:"Six short chapters, from install to export.",
     dl_h:"Download & update", dl_s:"Drop the script into resources/script/, then type !b in chat.",
-    dl_meta:"Encrypted · about 620 KB",
+    dl_meta:"Encrypted · about 3.0 MB",
     dl_hint:"The button saves the file directly. On mobile, long-press the URL below if it does nothing.",
     dl_src:"Update source", dl_src_note:"Set it once, valid forever",
     dl_src_hint:"Settings · Language & update → Set update URL → paste. It is built in already, so this is optional.",
@@ -835,7 +835,7 @@ var I18N = {
       { tab:"① Install", title:"Install the script", steps:[
         ["Find the folder","Open your world folder and go to <code>resources/script/</code>. Create it if missing."],
         ["Drop it in","Copy BuilderMaster.js into that folder. Keep the file name."],
-        ["Reload the world","Leave and re-enter the world; chat prints BuilderMaster v8.7 loaded."],
+        ["Reload the world","Leave and re-enter the world; chat prints BuilderMaster v1.0.1-15 loaded."],
         ["Open the panel","Type <code>!b</code>, or use the in-game script menu."]
       ], note:"Keep exactly one copy of BuilderMaster in script/. Old versions fight over events, which shows up as taps doing nothing."},
       { tab:"② Select", title:"Select an area", steps:[
@@ -941,7 +941,7 @@ var I18N = {
         "If the menu id is already taken, a second id is used automatically",
         "If the panel still cannot open, it falls back to the chat form UI instead of a single error line",
         "!buidebug now reports the compat level, payload size and other scripts that may steal menu events"]],
-      ["v8.7","current",["Fixed 'nothing but json imports': schem block data is signed bytes and the old decoder treated negatives as a continuation flag, skewing the whole index map — the real cause behind most legacy-format failures",
+      ["v8.7","older",["Fixed 'nothing but json imports': schem block data is signed bytes and the old decoder treated negatives as a continuation flag, skewing the whole index map — the real cause behind most legacy-format failures",
         "Fixed mcstructure: single-layer block indices and alternate size/palette layouts used to crash with \"map is not a function\"; all three shapes are now accepted",
         "Fixed litematic: 64-bit packed data beyond double precision was decoded wrong; it is now split into high/low 32-bit halves, so long regions no longer vanish",
         "Added automatic parser fallback when the suffix lies — renamed or mislabelled files still import, with a short notice",
