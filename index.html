@@ -124,6 +124,15 @@
   .copy{border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--fg);border-radius:8px;padding:5px 11px;font-size:12px;cursor:pointer;white-space:nowrap;font-family:inherit}
   .copy:hover{background:rgba(255,255,255,.14)}
   .hint{color:var(--dim);font-size:12.5px;margin:10px 0 0}
+  .edgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:16px 0 8px}
+  .ed{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:rgba(255,255,255,.045);display:flex;flex-direction:column;gap:8px}
+  .ed .hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .ed .hd b{font-size:13.5px;letter-spacing:.2px}
+  .badge{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--dim);white-space:nowrap}
+  .badge.hot{background:#fff;color:#08080a;border-color:#fff;font-weight:700}
+  .ed p{margin:0;font-size:12.5px;color:var(--dim);line-height:1.6}
+  .ed .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+  @media(max-width:640px){.edgrid{grid-template-columns:1fr}}
 
   .tbl{width:100%;border-collapse:collapse;font-size:13.5px}
   .tbl th,.tbl td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line)}
@@ -412,7 +421,7 @@ footer{border-top:1px solid rgba(255,255,255,.08)}
       <a href="#about" data-i18n="nav_about">关于</a>
     </div>
     <div class="right">
-      <span class="ver">v1.0.1-14</span>
+      <span class="ver">v1.0.1-15</span>
       <button class="lang" id="langBtn">EN</button>
     </div>
   </div>
@@ -454,11 +463,12 @@ footer{border-top:1px solid rgba(255,255,255,.08)}
     <div class="dlbox">
       <div class="dlrow">
         <strong>BuilderMaster.js</strong>
-        <span class="pill">v1.0.1-14</span>
-        <span style="color:var(--dim);font-size:12.5px" data-i18n="dl_meta">加密发布 · 约 620 KB</span>
+        <span class="pill">v1.0.1-15</span>
+        <span style="color:var(--dim);font-size:12.5px" data-i18n="dl_meta">加密发布 · 约 3.0 MB</span>
       </div>
       <button class="btn primary" id="downloadBtn2" data-i18n="btn_download2">下载 BuilderMaster.js</button>
       <p class="hint" data-i18n="dl_hint">点上面按钮直接存成文件；手机端如果没反应，长按下面地址另存为。</p>
+      <div class="edgrid" id="edGrid"></div>
       <p class="hint" data-dlstate id="dlState" style="color:var(--dim)">正在后台准备…</p>
       <div class="linkbox" style="margin-top:14px">
         <code>https://wuxiaohax114514.github.io/buildermaster/BuilderMaster.js</code>
@@ -544,7 +554,7 @@ footer{border-top:1px solid rgba(255,255,255,.08)}
     <div class="vgrid" id="vGrid"></div>
 
     <div class="about-card" style="margin-top:22px">
-      <div class="about-row"><span class="k" data-i18n="about_ver">当前版本</span><span class="v" id="aboutVer">v8.7</span></div>
+      <div class="about-row"><span class="k" data-i18n="about_ver">当前版本</span><span class="v" id="aboutVer">v1.0.1-15</span></div>
       <div class="about-row"><span class="k" data-i18n="about_free">授权</span><span class="v" data-i18n="about_free_v">免费发布，永久免费，禁止倒卖</span></div>
       <div class="about-row"><span class="k" data-i18n="about_mail">反馈</span><span class="v" data-i18n="about_fb_v">B 站私信 / 视频评论区</span></div>
     </div>
@@ -577,6 +587,14 @@ var I18N = {
     feat_h:"能干什么", feat_s:"全部功能都在游戏内的黑色面板里，点就行，不用敲命令。",
     tut_h:"教程", tut_s:"六节，从装脚本到导出成品。",
     dl_h:"下载与更新", dl_s:"脚本放 resources/script/ 目录，进游戏输入 !b 打开面板。",
+    dl_btn:"下载", dl_meta:"加密发布 · 约 3.0 MB",
+    dl_ed_hint:"四个版本功能完全一样，区别只在面板长什么样。不确定就下公开版。",
+    eds:[
+      {f:"BuilderMaster.js",n:"公开版",hot:1,s:"推荐。主面板 + 备用表单双通道，哪条能弹就走哪条，最稳。"},
+      {f:"BuilderMaster-ImGui版.js",n:"ImGui 版",s:"右上角浮窗界面，跟着渲染帧画。客户端没有渲染帧钩子会自动退回普通面板。"},
+      {f:"BuilderMaster-内部版.js",n:"内部版",s:"和公开版一样，多了内部称号标记。"},
+      {f:"BuilderMaster-单层版.js",n:"单层版",s:"只压一层壳，体积一半，加载最快；部分机型加载器挑包时用它。"}
+    ],
     dl_meta:"加密发布 · 约 620 KB",
     dl_hint:"点上面按钮直接存成文件；手机端如果没反应，长按下面地址另存为。",
     dl_src:"更新源", dl_src_note:"填一次，以后永久有效",
@@ -658,7 +676,19 @@ var I18N = {
       ["!buidebug","面板点不动时用来排查"]
     ],
     logs:[
-      ["v1.0.1-14","当前版本",["默认放置模式改为 replace，导入不再把旧方块砸成掉落物",
+      ["v1.0.1-15","当前版本",[
+        "修 ImGui 版闪屏后闪退：不再用 setInterval 抢画，改成跟引擎渲染帧钩子画；Begin / End 用 finally 强制配对，栈不会再越堆越深，连续失败 3 次自动停用",
+        "ImGui 版启动后 1.5 秒内探测不到渲染帧钩子，就判定这客户端不支持浮窗，自动退回普通面板并提示一句，不会白闪",
+        "修「JS加载成功但毫无反应」：客户端没有 global / atob / 全局 clientMessage / executeCommand，脚本全部自带兜底，不再在第一条语句就静默中止",
+        "面板弹不出来时自动切表单面板（gui.addForm），备用面板补齐主面板的全部功能，点一下不再直接关掉",
+        "主面板精简成 5 个总面板：建筑与导入 / 选区与编辑 / 设置 / 更多 / 指令与帮助，其余功能都收进子页",
+        "修命令方块导入：非 \\n 换行（\\r、全角换行、Excel 粘出来的多字节换行）自动归一化，以前遇到就整份导不进去",
+        "修导入时 UI 自动消失、点一下就回不去导航",
+        "导入进度条和水印都能自己改：BuilderMaster/Settings/导入进度条.txt、BuilderMaster/Settings/水印.txt，改完 !bwmreload 即时生效",
+        "右下角水印对齐 水印.js 的样式与位置，右上角功能列表按脚本菜单结构重做",
+        "格式覆盖对齐 docs.netease.dev：bdx / kbdx / bmf / litematic / ldl / ibi / txt / mcstructure / schem / schematic / mcworld / json 全部走同一条导入链",
+        "新增 ImGui 版独立下载；公开版 / 内部版 / 单层版同步更新到 1.0.1-15"]],
+      ["v1.0.1-14","历史版本",["默认放置模式改为 replace，导入不再把旧方块砸成掉落物",
         "原生 .bdx 解析器（BD@ + brotli）：星白地铁主城 26886 方块实测可导入，含箱子/告示牌 NBT",
         "IRC 公共频道：!bnick 名字 → .i 内容 直接发言，设置页可改服务器/频道/自动连接",
         "内部版：IRC 发言自动带 §l§4§oDev开发§r 称号前缀",
@@ -758,6 +788,14 @@ var I18N = {
     tag:"NetEase Minecraft · RunAway JS BUILD TOOL",
     lead:"Import, export, selection, generators and watermark — all in one panel. No commands to memorise. Free, forever.",
     btn_download:"Download JS", btn_download2:"Download BuilderMaster.js", btn_tutorial:"Read tutorial",
+    dl_btn:"Download", dl_meta:"Encrypted build · ~3.0 MB",
+    dl_ed_hint:"All four builds do the same thing; only the panel differs. Pick the public one if unsure.",
+    eds:[
+      {f:"BuilderMaster.js",n:"Public",hot:1,s:"Recommended. Menu panel plus form fallback — whichever opens is used."},
+      {f:"BuilderMaster-ImGui版.js",n:"ImGui",s:"Floating window drawn on render frames; falls back to the normal panel if the client has no hook."},
+      {f:"BuilderMaster-内部版.js",n:"Internal",s:"Same as public, with the internal title tag."},
+      {f:"BuilderMaster-单层版.js",n:"Single-layer",s:"One packing layer, half the size, fastest to load; use it when a loader rejects the big file."}
+    ],
     copy:"Copy", copied:"Copied", downloading:"Downloading…", dl_fail:"Download failed, long-press the URL instead",
     dl_pref:"Preloading the script in background…", dl_ready:"Cached, download starts instantly", dl_slow:"Preload failed, the button will use the direct link",
     feat_h:"What it does", feat_s:"Everything lives in the in-game dark panel. Tap, don't type.",
@@ -845,7 +883,19 @@ var I18N = {
       ["!buidebug","Dump UI state when the panel won't respond"]
     ],
     logs:[
-      ["v1.0.1-14","current",["Default place mode is now replace, so imports no longer smash old blocks into item drops",
+      ["v1.0.1-15","current",[
+        "ImGui build no longer flickers then crashes: drawing follows the engine render-frame hook instead of a 60ms setInterval, Begin/End are paired in a finally block so the stack cannot grow, and 3 failed frames disable it",
+        "The ImGui build probes for a render hook for 1.5s; if the client never calls one it falls back to the normal panel and says so instead of flashing",
+        "Fixed loaded-but-silent startups: the client ships no global / atob / global clientMessage / executeCommand, so the script now carries its own fallbacks",
+        "When the menu cannot open, the script switches to the form panel (gui.addForm); the fallback panel now carries every main-panel feature and no longer closes on the first click",
+        "Main panel reduced to five hubs: build & import / select & edit / settings / more / commands & help, everything else moved into sub-pages",
+        "Command-block import now normalizes non-\\n line breaks (\\r, full-width, Excel pastes) instead of failing the whole file",
+        "Fixed the UI vanishing mid-import and losing the way back",
+        "Import progress bar and watermark are editable: BuilderMaster/Settings/导入进度条.txt and 水印.txt, hot-reload with !bwmreload",
+        "Bottom-right watermark now matches 水印.js in style and position; top-right feature list rebuilt around the script menu structure",
+        "Format coverage aligned with docs.netease.dev: bdx / kbdx / bmf / litematic / ldl / ibi / txt / mcstructure / schem / schematic / mcworld / json all share one import path",
+        "ImGui build now has its own download; public / internal / single-layer builds updated to 1.0.1-15"]],
+      ["v1.0.1-14","older",["Default place mode is now replace, so imports no longer smash old blocks into item drops",
         "Native .bdx parser (BD@ + brotli): 26886-block file tested, chest/sign NBT included",
         "IRC channel: !bnick name then .i message; server/channel/autoconnect in settings",
         "Internal edition: IRC messages prefixed with the Dev开发 title",
@@ -975,6 +1025,22 @@ function render(){
   });
   $("langBtn").textContent = lang === "zh" ? "EN" : "中文";
 
+  /* 版本下载卡片 */
+  var eg = $("edGrid");
+  if (eg && d.eds) {
+    eg.innerHTML = d.eds.map(function(e){
+      var url = JS_BASE + "/" + e.f;
+      return '<div class="ed"><div class="hd"><b>' + e.n + '</b>' +
+        '<span class="badge' + (e.hot ? ' hot' : '') + '">v1.0.1-15</span></div>' +
+        '<p>' + e.s + '</p><div class="acts">' +
+        '<button class="btn sm" data-dl="' + e.f + '">' + d.dl_btn + '</button>' +
+        '<button class="copy" data-copy="' + url.replace(/"/g, '&quot;') + '">' + (lang === 'zh' ? '复制链接' : 'Copy link') + '</button>' +
+        '</div></div>';
+    }).join("");
+  }
+  var edh = document.querySelector('[data-i18n="dl_ed_hint"]');
+  if (edh && d.dl_ed_hint) edh.textContent = d.dl_ed_hint;
+
   /* UP 主视频 */
   $("vGrid").innerHTML = VIDEOS.map(function(v){
     return '<a class="vcard" href="https://www.bilibili.com/video/' + v[0] + '" target="_blank" rel="noopener">' +
@@ -1060,6 +1126,7 @@ var VER_MIRRORS = [
   "https://wuxiaohax114514.github.io/buildermaster/version.json",
   "https://raw.githubusercontent.com/WuXiaoHax114514/buildermaster/main/version.json"
 ];
+var JS_BASE = "https://wuxiaohax114514.github.io/buildermaster";
 var MIN_JS_BYTES = 700 * 1024;   /* 正式包约 984KB，小于这个就是镜像给了半截文件 */
 var _dl = { blob: null, pending: null };
 
@@ -1193,6 +1260,31 @@ function doDownload(btn){
     finish();
   });
 }
+
+/* 多版本下载：先抓成 blob（校验过就给秒存），抓不到就直接跳直链 */
+document.addEventListener("click", function(ev){
+  var t = ev.target;
+  var btn = t && t.closest ? t.closest("[data-dl]") : null;
+  if (!btn) return;
+  ev.preventDefault();
+  var name = btn.getAttribute("data-dl");
+  var url = JS_BASE + "/" + encodeURIComponent(name);
+  var old = btn.textContent;
+  var done = function(){ btn.disabled = false; btn.textContent = old; };
+  var direct = function(){
+    var a = document.createElement("a");
+    a.href = url + "?t=" + Date.now();
+    a.download = name; a.target = "_blank"; a.rel = "noopener";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  };
+  if (!window.fetch) { direct(); return; }
+  btn.disabled = true; btn.textContent = I18N[lang].downloading;
+  fetchWithTimeout(url, 40000).then(function(blob){
+    if (blob && blob.size > 200 * 1024) { saveBlob(blob, name); toast(name + " · " + Math.round(blob.size / 1024) + " KB"); }
+    else direct();
+    done();
+  }).catch(function(){ direct(); done(); });
+});
 
 $("downloadBtn").addEventListener("click", function(){ doDownload(this); });
 $("downloadBtn2").addEventListener("click", function(){ doDownload(this); });
