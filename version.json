@@ -1,6 +1,6 @@
 {
-  "version": "1.0.1-16",
-  "code": 116,
+  "version": "1.0.1-17",
+  "code": 117,
   "file": "BuilderMaster.js",
-  "notes": "1.0.1-16：修 mcstructure 顺序错乱/方向不对、方块 NBT 与命令告示牌丢失；修 mcworld（中文文件名/zip64/嵌套包）；水印、右上角功能列表、屏幕下方进度条全部恢复；!bov 自检"
+  "notes": "1.0.1-17：整份对齐 docs.netease.dev 重写界面层——文字用文档的 new gui.Text，右上角用 new gui.ArrayList，ImGui 挂 onImGuiRenderEvent，面板默认走 gui.addForm；水印、功能列表、下方进度条全部恢复"
 }
