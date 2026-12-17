@@ -421,7 +421,7 @@ footer{border-top:1px solid rgba(255,255,255,.08)}
       <a href="#about" data-i18n="nav_about">关于</a>
     </div>
     <div class="right">
-      <span class="ver">v1.0.1-16</span>
+      <span class="ver">v1.0.1-17</span>
       <button class="lang" id="langBtn">EN</button>
     </div>
   </div>
@@ -463,7 +463,7 @@ footer{border-top:1px solid rgba(255,255,255,.08)}
     <div class="dlbox">
       <div class="dlrow">
         <strong>BuilderMaster.js</strong>
-        <span class="pill">v1.0.1-16</span>
+        <span class="pill">v1.0.1-17</span>
         <span style="color:var(--dim);font-size:12.5px" data-i18n="dl_meta">加密发布 · 约 3.1 MB</span>
       </div>
       <button class="btn primary" id="downloadBtn2" data-i18n="btn_download2">下载 BuilderMaster.js</button>
@@ -554,7 +554,7 @@ footer{border-top:1px solid rgba(255,255,255,.08)}
     <div class="vgrid" id="vGrid"></div>
 
     <div class="about-card" style="margin-top:22px">
-      <div class="about-row"><span class="k" data-i18n="about_ver">当前版本</span><span class="v" id="aboutVer">v1.0.1-16</span></div>
+      <div class="about-row"><span class="k" data-i18n="about_ver">当前版本</span><span class="v" id="aboutVer">v1.0.1-17</span></div>
       <div class="about-row"><span class="k" data-i18n="about_free">授权</span><span class="v" data-i18n="about_free_v">免费发布，永久免费，禁止倒卖</span></div>
       <div class="about-row"><span class="k" data-i18n="about_mail">反馈</span><span class="v" data-i18n="about_fb_v">B 站私信 / 视频评论区</span></div>
     </div>
@@ -590,8 +590,8 @@ var I18N = {
     dl_btn:"下载",
     dl_ed_hint:"两个版本功能完全一样，区别只在面板长什么样。不确定就下公开版。",
     eds:[
-      {f:"BuilderMaster.js",n:"公开版",hot:1,s:"推荐。面板 + 备用表单双通道，哪条能弹就走哪条；水印、右上角功能列表、进度条全在。"},
-      {f:"BuilderMaster-ImGui版.js",n:"ImGui 版",s:"右上角浮窗界面，跟着渲染帧画；客户端没有渲染帧钩子会自动退回普通面板。"}
+      {f:"BuilderMaster.js",n:"公开版",hot:1,s:"推荐。面板走文档里的 gui.addForm，水印 / 右上角功能列表 / 屏幕下方进度条全部按 docs.netease.dev 重写。"},
+      {f:"BuilderMaster-ImGui版.js",n:"ImGui 版",s:"浮窗界面，挂在文档的 onImGuiRenderEvent 上，一帧只画一次；客户端没有这个事件会自动退回普通面板。"}
     ],
     dl_meta:"加密发布 · 约 3.1 MB",
     dl_hint:"点上面按钮直接存成文件；手机端如果没反应，长按下面地址另存为。",
@@ -626,7 +626,7 @@ var I18N = {
       { tab:"① 安装", title:"装脚本", steps:[
         ["找到目录","用文件管理器进到存档目录的资源包，路径是 <code>resources/script/</code>，没有这个文件夹就自己建一个。"],
         ["放进去","把下载的 BuilderMaster.js 直接拖进 script 文件夹，名字别改。"],
-        ["重进世界","退出存档再进去，聊天栏会打出 BuilderMaster v1.0.1-16 已加载。"],
+        ["重进世界","退出存档再进去，聊天栏会打出 BuilderMaster v1.0.1-17 已加载。"],
         ["打开面板","输入 <code>!b</code>，或者点左边的脚本菜单 → 建筑。"],
       ], note:"script 目录里只能有一份 BuilderMaster，旧版本要删掉，否则两个脚本会互相抢事件，表现为点不动、刷屏。"},
       { tab:"② 选区", title:"框出一块地方", steps:[
@@ -674,7 +674,16 @@ var I18N = {
       ["!buidebug","面板点不动时用来排查"]
     ],
     logs:[
-      ["v1.0.1-16","当前版本",[
+      ["v1.0.1-17","当前版本",[
+        "整份对齐 docs.netease.dev 官方文档重写界面层：文字先走文档写法 new gui.Text({content, alignment, position:{x,y}, color:{r,g,b,a}, scale})，再退到全局 createText 家族，两条都是文档里有的",
+        "右下角水印恢复：位置按 gui.getSizeData()（没有就 getScreenSizeData）的真实屏幕尺寸贴右下角，文字、对齐、坐标、颜色、缩放还是 BuilderMaster/Settings/水印.txt 里改",
+        "右上角功能列表按文档 new gui.ArrayList({function, name, shortName, enabled, screenPos:{x,y}}) 重做，5 项固定右上角；客户端没有这个类就退到 v1 的 addCustomArrayList",
+        "屏幕下方导入进度恢复：居中、黄色、常驻，模板还是 BuilderMaster/Settings/导入进度条.txt，可改文案和排版",
+        "ImGui 版不再猜钩子：直接注册文档里的 onImGuiRenderEvent，只认一个钩子、一帧只画一次，Begin/End 强制配对，闪屏和闪退都消失",
+        "面板默认走文档里的 gui.addForm（表单最稳），菜单通道只在没有 addForm 时才试，不会再出现「点了没反应」",
+        "主面板只留 5 个总面板 + 进度/任务，其余功能全部收在子页",
+        "!bov 自检加强：直接告诉你 gui.Text / ArrayList / addForm / createText / addCustomArrayList / getScreenSizeData 各自在不在"]],
+      ["v1.0.1-16","历史版本",[
         "修 .mcstructure 导入乱掉、方向不对：官方 block_indices 是 ZYX 顺序（Z 变最快、X 最慢），以前按 X 最快读，整栋建筑会错位并转 90°",
         "同一个顺序错误也导致方块实体对不上，所以箱子/告示牌没文字、命令方块没命令 —— 现在 NBT 跟着方块走，命令和牌子文字都会写进去",
         "修 .mcworld 打不开：zip 支持 UTF-8 中文文件名、zip64、没有中央目录的包，包里再套包也会往里翻一层",
@@ -800,8 +809,8 @@ var I18N = {
     dl_btn:"Download",
     dl_ed_hint:"All four builds do the same thing; only the panel differs. Pick the public one if unsure.",
     eds:[
-      {f:"BuilderMaster.js",n:"Public",hot:1,s:"Recommended. Panel plus form fallback — whichever opens is used; watermark, top-right list and progress bar included."},
-      {f:"BuilderMaster-ImGui版.js",n:"ImGui",s:"Floating window drawn on render frames; falls back to the normal panel when the client has no hook."}
+      {f:"BuilderMaster.js",n:"Public",hot:1,s:"Recommended. Panel uses the documented gui.addForm; watermark, top-right feature list and bottom progress line were rebuilt against docs.netease.dev."},
+      {f:"BuilderMaster-ImGui版.js",n:"ImGui",s:"Floating window hooked on the documented onImGuiRenderEvent, drawn once per frame; falls back to the normal panel when the client has no such event."}
     ],
     copy:"Copy", copied:"Copied", downloading:"Downloading…", dl_fail:"Download failed, long-press the URL instead",
     dl_pref:"Preloading the script in background…", dl_ready:"Cached, download starts instantly", dl_slow:"Preload failed, the button will use the direct link",
@@ -842,7 +851,7 @@ var I18N = {
       { tab:"① Install", title:"Install the script", steps:[
         ["Find the folder","Open your world folder and go to <code>resources/script/</code>. Create it if missing."],
         ["Drop it in","Copy BuilderMaster.js into that folder. Keep the file name."],
-        ["Reload the world","Leave and re-enter the world; chat prints BuilderMaster v1.0.1-16 loaded."],
+        ["Reload the world","Leave and re-enter the world; chat prints BuilderMaster v1.0.1-17 loaded."],
         ["Open the panel","Type <code>!b</code>, or use the in-game script menu."]
       ], note:"Keep exactly one copy of BuilderMaster in script/. Old versions fight over events, which shows up as taps doing nothing."},
       { tab:"② Select", title:"Select an area", steps:[
@@ -890,7 +899,16 @@ var I18N = {
       ["!buidebug","Dump UI state when the panel won't respond"]
     ],
     logs:[
-      ["v1.0.1-16","current",[
+      ["v1.0.1-17","current",[
+        "The overlay layer was rebuilt against the official docs: text now uses the documented new gui.Text({content, alignment, position:{x,y}, color:{r,g,b,a}, scale}) and falls back to the global createText family",
+        "Bottom-right watermark is back, anchored to the real screen size from gui.getSizeData() (or getScreenSizeData); edit text, alignment, position, color and scale in BuilderMaster/Settings/水印.txt",
+        "Top-right feature list rebuilt with the documented new gui.ArrayList({function, name, shortName, enabled, screenPos:{x,y}}), five items pinned top-right, with the v1 addCustomArrayList as fallback",
+        "The bottom-of-screen import progress line is back: centred, yellow, always on, still driven by BuilderMaster/Settings/导入进度条.txt",
+        "The ImGui build no longer guesses hooks: it registers the documented onImGuiRenderEvent, uses a single hook, draws once per frame and always pairs Begin/End",
+        "The panel now defaults to the documented gui.addForm path (most reliable); the menu channel is only tried when addForm is missing",
+        "Main panel keeps five hubs plus progress/task; every other feature lives in a sub-page",
+        "!bov now reports whether gui.Text / ArrayList / addForm / createText / addCustomArrayList / getScreenSizeData exist"]],
+      ["v1.0.1-16","older",[
         "Fixed scrambled and rotated .mcstructure imports: the official block_indices order is ZYX (Z fastest, X slowest) while the reader used X-fastest, so every building shifted and turned 90 degrees",
         "That same order bug also detached block entities — signs lost their text and command blocks lost their commands; NBT now follows the block and is written on import",
         "Fixed .mcworld failing to open: zip now handles UTF-8 Chinese names, zip64 and archives without a central directory, and nested packages are opened one more level",
@@ -1049,7 +1067,7 @@ function render(){
     eg.innerHTML = d.eds.map(function(e){
       var url = JS_BASE + "/" + e.f;
       return '<div class="ed"><div class="hd"><b>' + e.n + '</b>' +
-        '<span class="badge' + (e.hot ? ' hot' : '') + '">v1.0.1-16</span></div>' +
+        '<span class="badge' + (e.hot ? ' hot' : '') + '">v1.0.1-17</span></div>' +
         '<p>' + e.s + '</p><div class="acts">' +
         '<button class="btn sm" data-dl="' + e.f + '">' + d.dl_btn + '</button>' +
         '<button class="copy" data-copy="' + url.replace(/"/g, '&quot;') + '">' + (lang === 'zh' ? '复制链接' : 'Copy link') + '</button>' +
